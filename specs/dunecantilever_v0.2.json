@@ -1,0 +1,216 @@
+{
+  "system": "DuneCantilever_MK1",
+  "project": "DirtWing",
+  "version": "0.2.0",
+  "date": "2026-02-17",
+  
+  "architecture": {
+    "type": "dual_blade_compound_cam_cantilever",
+    "symmetry": "bilateral_longitudinal",
+    "wheel": "monowheel_central",
+    "coupling": "central_pulley_differential"
+  },
+
+  "cam_system": {
+    "type": "compound_bow_eccentric",
+    "count": 2,
+    "layout": "symmetric_lateral",
+    "let_off_percent": [65, 80],
+    "profile": "asymmetric_eccentric",
+    "peak_force_N": 1200,
+    "valley_force_N": 250,
+    "draw_length_mm": [120, 180],
+    "description": "Cames excentriques type arc compound. Let-off stocke le poids pilote sans effort. Asymétrie compression/détente pour catapulte."
+  },
+
+  "blades": {
+    "count": 2,
+    "layout": "symmetric_lateral",
+    "material": {
+      "type": "fiberglass_composite",
+      "grade": "E_or_S_glass",
+      "layup": "optimized_variable"
+    },
+    "geometry": {
+      "length_mm": [400, 600],
+      "thickness_mm": [8, 14],
+      "thickness_profile": "variable_tapered",
+      "width_mm": [40, 60]
+    },
+    "coupling": {
+      "type": "central_pulley",
+      "cable": "Dyneema_Spectra",
+      "transfer_ratio": 1.0,
+      "adjustable": true
+    },
+    "behavior": {
+      "frontside_carve": {
+        "blade_toeside": "max_compression",
+        "blade_heelside": "progressive_release",
+        "effect": "firm_grip_attack_edge"
+      },
+      "backside_carve": {
+        "blade_toeside": "progressive_release",
+        "blade_heelside": "max_compression",
+        "effect": "firm_grip_heel_edge"
+      },
+      "anti_lock": {
+        "description": "Force étalée (flat) côté détente pour surface de contact maximisée",
+        "prevents": "edge_lock_derailment"
+      }
+    },
+    "preload_N": 785,
+    "preload_description": "Poids pilote 80kg stocké au let-off des cames"
+  },
+
+  "central_pulley": {
+    "type": "differential_mechanical",
+    "diameter_mm": [60, 80],
+    "cable_type": "Dyneema_Spectra",
+    "friction_coefficient": 0.02,
+    "transfer_ratio": {
+      "default": 1.0,
+      "adjustable": true,
+      "range": [0.8, 1.2]
+    },
+    "function": "bilateral_energy_redistribution"
+  },
+
+  "cantilever_arms": {
+    "count": 2,
+    "layout": "symmetric_bilateral",
+    "material_options": ["aluminum_7075_T6", "titanium_grade_5"],
+    "geometry": {
+      "length_mm": [150, 200],
+      "width_mm": [80, 120]
+    },
+    "articulations": [
+      {"name": "pivot_upper", "location": "deck", "type": "needle_bearing"},
+      {"name": "pivot_lower", "location": "wheel_axle", "type": "needle_bearing"},
+      {"name": "blade_attach", "location": "mid_arm", "type": "pin_joint"}
+    ]
+  },
+
+  "wheel": {
+    "type": "monowheel_pneumatic",
+    "diameter_mm": [200, 300],
+    "position": "central",
+    "tire": "pneumatic_knobby"
+  },
+
+  "pilot_coupling": {
+    "harness": {
+      "type": "seat_harness_kite",
+      "attach_point_height_mm": [900, 1100]
+    },
+    "pilot_mass_kg": 80,
+    "weight_utilization": "compression_via_cam_letoff",
+    "kitewing_connection": "spreader_bar"
+  },
+
+  "kitewing": {
+    "type": "rigid_delta_wing",
+    "area_m2": [3, 5],
+    "structure": "carbon_aluminum",
+    "lift_coefficient_cruise": [0.8, 1.2],
+    "speed_range_kmh": [20, 60],
+    "function": "third_aerodynamic_spring"
+  },
+
+  "constraints": {
+    "objectives": [
+      {"name": "minimize_total_mass", "priority": "primary"},
+      {"name": "maximize_rebound_energy", "priority": "secondary"},
+      {"name": "maximize_fatigue_life", "priority": "tertiary"}
+    ],
+    "scenarios": [
+      {"name": "slope_flight_landing_rebound", "priority": "primary"},
+      {"name": "frontside_dune_carving", "priority": "secondary"},
+      {"name": "catapult_takeoff", "priority": "tertiary"}
+    ]
+  },
+
+  "optimization_targets": [
+    {
+      "name": "cam_profile",
+      "type": "polar_function_r_theta",
+      "priority": "CRITICAL",
+      "description": "Forme excentrique pour courbe F(x) cible avec let-off 65-80%"
+    },
+    {
+      "name": "blade_thickness_profile",
+      "type": "function_e_along_length",
+      "priority": "HIGH",
+      "description": "Profil épaisseur variable pour réponse non-linéaire souhaitée"
+    },
+    {
+      "name": "pulley_transfer_ratio",
+      "type": "scalar",
+      "priority": "HIGH",
+      "description": "Ratio transfert G/D pour carving fluide sans verrouillage"
+    },
+    {
+      "name": "arm_geometry",
+      "type": "topology",
+      "priority": "MEDIUM",
+      "description": "Topologie bras cantilever masse min / rigidité max"
+    },
+    {
+      "name": "harness_attach_point",
+      "type": "position_angle",
+      "priority": "MEDIUM",
+      "description": "Hauteur et angle pour couplage optimal poids-compression"
+    },
+    {
+      "name": "fatigue_life_cycles",
+      "type": "constraint",
+      "priority": "HIGH",
+      "description": "Cycles avant rupture lame sous chargement dynamique"
+    }
+  ],
+
+  "gnn_modules_required": [
+    {
+      "id": "gnn_cam_profile",
+      "description": "Optimisation profil excentrique de came",
+      "inputs": ["cam_polar_profile", "blade_stiffness"],
+      "outputs": ["force_displacement_curve", "letoff_ratio"]
+    },
+    {
+      "id": "gnn_structural",
+      "description": "Déformation lame fibre de verre (MeshGraphNet)",
+      "inputs": ["mesh_state_t", "applied_forces"],
+      "outputs": ["deformation_field", "von_mises_stress"]
+    },
+    {
+      "id": "gnn_contact",
+      "description": "Impact roue-sol et rebond",
+      "inputs": ["wheel_position", "ground_sdf", "approach_velocity"],
+      "outputs": ["contact_forces", "restitution_coefficient"]
+    },
+    {
+      "id": "gnn_kinematics",
+      "description": "Cinématique multi-corps sur graphe grossier",
+      "inputs": ["joint_states", "external_forces"],
+      "outputs": ["trajectory", "joint_reactions"]
+    },
+    {
+      "id": "gnn_aero",
+      "description": "Surrogate model forces aérodynamiques kitewing",
+      "inputs": ["angle_of_attack", "velocity", "wing_config"],
+      "outputs": ["lift_force", "drag_force"]
+    },
+    {
+      "id": "gnn_fatigue",
+      "description": "Fatigue composite fibre de verre",
+      "inputs": ["stress_history", "material_properties"],
+      "outputs": ["damage_accumulation", "critical_zones", "remaining_life"]
+    }
+  ],
+
+  "scenarios_gnn_chains": {
+    "slope_flight_landing": ["gnn_aero", "gnn_contact", "gnn_cam_profile", "gnn_structural", "gnn_kinematics"],
+    "frontside_carving": ["gnn_kinematics", "gnn_cam_profile", "gnn_structural", "gnn_contact"],
+    "catapult_takeoff": ["gnn_cam_profile", "gnn_structural", "gnn_kinematics", "gnn_aero"]
+  }
+}
