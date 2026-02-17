@@ -2,9 +2,11 @@
 
 ## Fonction
 
-Connectés à l'arrière du DirtWing sur le même axe que le cantilever.
+Connectés au châssis arrière (COMP-003) sur le même axe que le cantilever.
 Stabilisent l'ensemble en restituant sur chaque carre l'énergie de tension du système.
 Structure ultra-légère et rigide avec à l'extrémité avant une roue conique ultra-légère servant de stabilisateur.
+
+**Plateformes de marche latérales** : dans l'architecture châssis ouvert, les bras ont une section élargie à 120mm dans la zone de marche, offrant une surface d'appui pour la montée/descente du pilote et la navigation pied hors binding.
 
 ## Rôle dans le système
 
@@ -45,21 +47,43 @@ Vue arrière (coupe transversale en carve frontside) :
 
 ## Sous-composants
 
-### SC-004.1 — Bras structurel (×2)
+### SC-004.1 — Bras structurel (×2) — section variable
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
 | Matériau | Aluminium 7075-T6 ou carbone | Ultra-léger + rigide |
-| Longueur | 400-600 mm | Du pivot AR à la roue conique AV |
-| Section | Tube profilé ou treillis | Topologie optimisée |
-| Masse cible | < 500g par bras | Masse non-suspendue |
+| Longueur | **1799 mm** | Du pivot AR (-800mm) à la roue conique AV (+995mm) |
+| Section | **Variable** selon zone | Voir profil ci-dessous |
+| Masse cible | < 700g par bras | Masse non-suspendue (bras 1799mm) |
 | Rigidité | Maximale en torsion et flexion | Pas de jeu latéral |
+
+#### Profil de section variable
+
+```
+Vue de dessus — Bras gauche (symétrique pour le droit) :
+
+   ◄── AV (cône)                                    AR (pivot) ──►
+
+   ⊳─────╲                                          ╱─────[⊕]
+          ╲           Zone marche                   ╱
+    ~40mm  ╲    ◄──── 120mm ────►                  ╱  ~40-60mm
+            ╲═══════════════════════════════════════╱
+             Zone cône    Zone marche       Zone pivot
+             rétrécie     (plateforme)      (liaison châssis)
+```
+
+| Zone | Largeur | Longueur | Fonction |
+|---|---|---|---|
+| **Zone pivot** (AR) | 40-60 mm | ~200 mm | Liaison au châssis AR, concentre les efforts |
+| **Zone marche** (centre) | **120 mm** | ~400 mm | Plateforme de marche, grip EVA |
+| **Zone cône** (AV) | ~40 mm rétréci | ~200 mm | Transition vers roue conique, allégé |
+| **Transitions** | Progressives (spline) | ~100 mm chaque | Raccords sans concentration de contraintes |
 
 ### SC-004.2 — Pivot arrière (partagé)
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
-| Axe | Commun avec cantilever (COMP-002) | Roulements indépendants |
+| Axe | Commun avec cantilever (COMP-002) à **X = -800 mm** | Roulements indépendants |
 | Mouvement | Rotation verticale (débattement) | Course ~20-40° |
 | Liaison Pod | Butées réglables | Limitent course min/max |
 
@@ -68,9 +92,9 @@ Vue arrière (coupe transversale en carve frontside) :
 | Paramètre | Valeur | Notes |
 |---|---|---|
 | Type | Roue conique (tronc de cône) | Pas un cylindre classique |
-| Petit diamètre (ext) | 30-50 mm | Côté extérieur de la board |
-| Grand diamètre (int) | 60-90 mm | Côté intérieur de la board |
-| Angle de conicité | 5-15° | À optimiser |
+| Petit diamètre (ext) | **42 mm** | Côté extérieur de la board |
+| Grand diamètre (int) | **85 mm** | Côté intérieur de la board (diam total validé) |
+| Angle de conicité | **~10°** | arctan((85-42)/(2×35)) |
 | Matériau | Polyuréthane ou caoutchouc dur | Sur jante alu |
 | Masse cible | < 100g par roue | Effet stabilisateur, pas moteur |
 | Roulement | Micro roulements étanches | Anti-sable |
@@ -79,10 +103,52 @@ Vue arrière (coupe transversale en carve frontside) :
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
-| Matériau | UHMWPE | Identique au Pod |
-| Couverture | Face inférieure complète du bras | Continue avec Pod en compression |
+| Matériau | UHMWPE | Identique au châssis AR |
+| Couverture | Face inférieure complète du bras | Continue avec châssis + grille en compression |
 | Épaisseur | 1.5-2 mm | Standard snowboard |
-| Raccord Pod | Joint souple ou recouvrement | Étanchéité semelle en compression max |
+| Raccord châssis | Joint souple ou recouvrement | Étanchéité semelle en compression max |
+
+### SC-004.5 — Surface de marche (plateforme)
+
+Surface antidérapante sur la zone élargie (120mm) des bras, servant de plateforme de marche
+pour la montée/descente et la navigation hors binding.
+
+| Paramètre | Valeur | Notes |
+|---|---|---|
+| Revêtement | **Grip EVA** (mousse éthylène-acétate de vinyle) | Antidérapant, confortable, léger |
+| Zone utile | **~400 mm** de long × **120 mm** de large | Zone marche (section élargie) |
+| Épaisseur grip | 3-5 mm | Collé sur la surface alu |
+| Charge admissible | **785 N** (poids pilote 80kg) | Appui monopodal complet |
+| Drainage | Rainures longitudinales | Évacuation sable et eau |
+| Texture | Diamant ou gaufré | Accroche semelle de chaussure |
+
+### SC-004.6 — Géométrie de cisaillement (interface étrave)
+
+Bord interne du bras, biseauté pour créer un effet cisaille avec la grille structurelle (COMP-006, SC-006.5)
+lorsque les bras se rapprochent de la grille en compression.
+
+| Paramètre | Valeur | Notes |
+|---|---|---|
+| Bord interne | **Biseauté 45°** sur 2mm | Angle complémentaire au biseau de la grille |
+| Jeu nominal | **3 mm** avec l'étrave en compression max | Empêche contact métal-métal |
+| Plage jeu | 2-5 mm | Tolérance sur le débattement |
+| Angle cisaillement | **Complémentaire à l'étrave (~20°)** | Les bords se croisent comme des ciseaux |
+| Zone active | ~200 mm | De la zone roue vers l'étrave |
+| Effet | Coupe branches/herbes ∅ < 15mm | Passif, par le mouvement de compression |
+
+```
+Vue de dessus — Cisaillement bras G vs étrave :
+
+            Étrave (COMP-006)
+                ╱
+              ╱  ←3mm→  ┃  Bras G (COMP-004)
+            ╱            ┃
+          ╱    Biseau     ┃  Biseau
+        ╱     grille 45°  ┃  bras 45°
+      ╱                   ┃
+               Compression →→→  Les 2 biseaux se rapprochent
+                                = effet cisaille
+```
 
 ## Mécanique de la roue conique
 
@@ -99,7 +165,7 @@ Vue de face d'une roue conique (bras gauche) :
     ┌─────────┐              ┌────┐
     │         │              │    │
     │ Grand ∅ │──────────────│Pt ∅│
-    │  80mm   │   CÔNE       │40mm│
+    │  85mm   │   CÔNE       │42mm│
     │         │              │    │
     └─────────┘              └────┘
 ```
@@ -128,25 +194,28 @@ La conicité permet de répartir la force de réaction de l'ensemble de façon *
 
 ## Mode snowboard (compression maximale)
 
-En compression maximale, les bras de carre se rabattent contre le Pod :
+En compression maximale, les bras de carre se rabattent contre la grille structurelle et le châssis AR :
 
 ```
-Mode normal :                    Mode snowboard :
+Mode normal (châssis ouvert) :       Mode snowboard (compression max) :
 
-   Bras G ╲    POD    ╱ Bras D      ╔═══════════════════╗
-           ╲          ╱              ║ Bras G + POD +    ║
-            ⊳        ⊳              ║    Bras D          ║
-                                     ║ SEMELLE UNIQUE     ║
-   (écartés, roues au sol)           ╚═══════════════════╝
-                                     (contractés, semelle continue)
+       ╱╲ Étrave                           ╱╲
+     ╱    ╲                              ╱    ╲
+   ╱ GRILLE ╲                         ╱════════╲
+  ┃    🛞     ┃                       ╠══════════╣
+  ┃           ┃                       ║ SEMELLE  ║
+  ┃━CHÂSSIS━━━┃                       ║ CONTINUE ║
+ Bras G    Bras D   ← Écartés        ╚══════════╝
+   ⊳          ⊳     cônes au sol     (bras rabattus contre grille+châssis)
 ```
 
 ### Contrainte critique de débattement
 
 Le design doit garantir qu'en **compression maximale** :
-- Les bras sont parallèles et affleurants au Pod
+- Les bras sont rabattus contre la grille structurelle (COMP-006) et le châssis AR (COMP-003)
+- Le jeu bras/grille est de **3mm** (géométrie cisaillement SC-004.6)
 - Les roues coniques sont rentrées ou alignées
-- La semelle plastique (Pod + bras) forme une surface continue
+- La semelle plastique (grille + châssis + bras) forme une surface continue
 - Aucune arête, gap ou décrochement ne gêne la glisse
 - L'ensemble contracté = semelle de snowboard
 

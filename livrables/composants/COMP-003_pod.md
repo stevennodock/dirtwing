@@ -1,135 +1,149 @@
-# COMP-003 — Pod (Board / Châssis)
+# COMP-003 — Châssis arrière (ex-Pod)
 
 ## Fonction
 
-Châssis principal de la planche. Le pilote se tient dessus en stance de snowboarder.
-Le Pod intègre l'ouverture centrale pour le passage de la monowheel et la grille de protection aluminium.
-Sa face inférieure, combinée avec les bras de carre, forme en compression maximale une semelle de snowboard continue.
+Châssis arrière compact du DirtWing. Remplace le pod monolithique de 1528mm par un bloc de 250mm
+concentrant les connexions mécaniques critiques : pivot cantilever, pivot bras de carré, fixation pied de mât,
+ancrage grille structurelle (COMP-006) et binding pied AR.
+
+Le pilote pose son pied AR sur le châssis, son pied AV sur la grille structurelle (COMP-006).
 
 ## Rôle dans le système
 
 ```
     PIED DE MÂT (COMP-001)
          │
-         │ fixé sur le Pod
+         │ fixé sur le châssis AR
          │
-    ┌────▼──────────────────────────────────────┐
-    │                  POD                        │
-    │                                             │
-    │  ┌─────┐    ┌──────────┐    ┌─────┐       │
-    │  │Bind │    │ Ouverture│    │Bind │       │
-    │  │ AV  │    │ Monowheel│    │ AR  │       │
-    │  └─────┘    │  + Grille│    └─────┘       │
-    │             │   Alu    │                   │
-    │             └──────────┘                   │
-    │                                             │
-    │  ◄── Axe cantilever + bras carre (AR) ──► │
-    │                                             │
-    │  [SEMELLE PLASTIQUE INFÉRIEURE]            │
-    └─────────────────────────────────────────────┘
+    ┌────▼──────────────────────┐
+    │     CHÂSSIS ARRIÈRE       │  250 × 381 × 83.2 mm
+    │                           │
+    │  [Pivot cantilever]       │  ← Axe commun COMP-002 + COMP-004
+    │  [Pivot bras carré G/D]   │
+    │  [Binding pied AR]        │
+    │  [Ancrage grille AV]──────│──→ COMP-006 (grille structurelle)
+    │  [Ancrage bras carré G/D] │──→ COMP-004 (×2)
+    │                           │
+    └───────────────────────────┘
+         │
+    [Espace libre]  ← Plus de slot : la roue 25" passe dans l'espace
+         │              entre grille, châssis et bras de carré
+        🛞
 ```
 
 ## Sous-composants
 
-### SC-003.1 — Châssis Pod
+### SC-003.1 — Châssis (2 demi-coques symétriques)
+
+Le châssis arrière conserve l'architecture en **2 demi-coques longitudinales symétriques** (gauche/droite).
+La réduction à 250mm de longueur concentre toute la structure sur la zone mécanique critique.
+
+```
+Vue en coupe transversale (au niveau du pivot) :
+
+    ┌─────────────────────────────┐
+    │    DEMI-COQUE GAUCHE        │    DEMI-COQUE DROITE
+    │                             │
+    │          ┌───┐              │
+    │          │ ⊕ │ ← Axe pivot │    (mi-hauteur châssis)
+    │          │   │   bras osc.  │
+    │          └───┘              │
+    │                             │
+    └─────────────────────────────┘
+    ◄── Plan de joint longitudinal (Y-Z) ──►
+```
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
-| Forme | Planche type snowboard/mountainboard | Profil bas, aérodynamique |
-| Matériau structure | Composite carbone/kevlar ou aluminium | Rigidité + légèreté |
-| Longueur | 800-1200 mm | Selon stance pilote |
-| Largeur | 250-350 mm | Selon diamètre roue + clearance |
-| Épaisseur | 30-50 mm | Section centrale plus épaisse |
+| Forme | Bloc compact trapézoïdal | Profil bas, rigide |
+| Architecture | **2 demi-coques longitudinales symétriques** | Assemblage par boulonnage autour de l'axe pivot |
+| Matériau structure | Composite carbone/kevlar ou FdV treillis | Rigidité + légèreté |
+| Longueur | **250 mm** | Réduit de 1528mm (ex-pod monolithique) |
+| Largeur | **381 mm** | Inchangé |
+| Épaisseur | **83.2 mm** | Inchangé |
+| Position axe pivot | **X = -382 mm, Y = pod_height/2 = 41.6 mm** | Mi-hauteur, dans le corps, à l'AR |
+| Plan de joint | Plan longitudinal Y-Z (symétrie G/D) | Boulons traversants M6 ou M8 |
 
-### SC-003.2 — Ouverture centrale monowheel
+### SC-003.2 — Espace libre (ex-slot keyhole)
 
-| Paramètre | Valeur | Notes |
-|---|---|---|
-| Forme | Oblongue (slot) | Permet débattement vertical de la roue |
-| Longueur slot | 150-250 mm | Course débattement + clearance |
-| Largeur slot | Diamètre roue + 2×20mm marge | Anti-friction |
-| Renfort | Cadre aluminium intégré | Rigidité locale |
-
-### SC-003.3 — Grille de protection aluminium
+> **Note v7 (châssis ouvert)** : le slot keyhole du pod monolithique est supprimé. La roue 25" passe dans l'**espace libre** entre la grille structurelle (COMP-006), le châssis arrière et les bras de carré (COMP-004). Cet espace ouvert simplifie la maintenance et permet le passage d'une roue beaucoup plus grande (635mm vs 144mm).
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
-| Position | Couvre l'ouverture côté dessus | Sous les pieds du pilote |
-| Matériau | Aluminium 6061-T6 perforé | Léger, résistant |
-| Charge admissible | > 150 kg statique | Poids pilote + impact |
-| Aération | Perforations pour évacuer sable/terre | Anti-accumulation |
+| Type | **Espace libre** (pas de slot) | Architecture châssis ouvert |
+| Passage roue | Entre grille + châssis + bras de carré | ~200mm de largeur libre minimum |
+| Accès roue | Direct par le dessous | Démontage roue sans ouvrir le châssis |
+| Clearance latérale | > 30 mm de chaque côté | Marge pour débattement |
 
-### SC-003.4 — Bindings (fixations pieds)
+### SC-003.3 — Protection roue (→ COMP-006)
+
+> La fonction de protection roue/pilote est assurée par la **grille structurelle** (COMP-006).
+> Le châssis AR ne couvre pas la zone roue — voir COMP-006 pour les spécifications de protection.
+
+### SC-003.4 — Binding pied AR
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
 | Type | Straps snowboard ou mountainboard | Dégagement rapide |
-| Position AV | Devant la grille/ouverture | Angle ~15-25° |
-| Position AR | Derrière la grille/ouverture | Angle ~0-15° |
-| Stance width | 450-550 mm | Ajustable |
-| Angles | Réglables ±30° | Selon préférence pilote |
+| Position | **Sur le châssis AR uniquement** | Pied AV sur la grille (COMP-006) |
+| Angle | ~0-15° | Selon préférence pilote |
+| Inserts | M6 filetés dans le châssis | Position réglable sur 250mm |
 
-### SC-003.5 — Semelle inférieure plastique
+> **Note** : le pied AV est sur la grille structurelle (COMP-006, section élargie SC-006.2). La stance width est donc déterminée par la distance entre le binding AR (châssis) et le binding AV (grille), soit ~400-600mm ajustable.
+
+### SC-003.5 — Semelle inférieure (châssis AR uniquement)
 
 | Paramètre | Valeur | Notes |
 |---|---|---|
 | Matériau | UHMWPE (polyéthylène ultra-haut poids moléculaire) | Même matériau que semelles snowboard |
 | Épaisseur | 1.5-2 mm | Standard snowboard |
 | Surface | Lisse + structure micro-rainures | Glisse optimale sur sable |
-| Couverture | Face inférieure Pod complète | Continue avec semelles bras de carre en compression max |
-| Fonction | En compression max → semelle snowboard unifiée | Mode glisse dune |
+| Couverture | **Face inférieure châssis AR uniquement** (250×381mm) | Réduite par rapport au pod monolithique |
+| Mode snowboard | Châssis AR + grille + bras de carré = semelle continue | Voir ASSY-005 |
 
-### SC-003.6 — Points de fixation
+### SC-003.6 — Points de fixation (5 points)
 
-| Fixation | Composant | Type |
-|---|---|---|
-| Avant-centre | Pied de mât (COMP-001) | Platine boulonnée ou rail |
-| Arrière | Axe cantilever + bras carre | Paliers/roulements |
-| Dessous AV/AR | Semelle plastique | Collée + rivetée |
-| Dessus | Bindings pieds | Inserts filetés |
+| # | Fixation | Composant | Type |
+|---|---|---|---|
+| 1 | Avant-centre | **Pied de mât** (COMP-001) | Platine boulonnée |
+| 2 | Face avant | **Grille structurelle** (COMP-006) | Platine 4-6 boulons M6 (SC-006.4) |
+| 3 | Centre | **Cantilever** (COMP-002) | Paliers/roulements (axe pivot partagé) |
+| 4 | Latéral G | **Bras de carré G** (COMP-004) | Paliers/roulements (axe pivot partagé) |
+| 5 | Latéral D | **Bras de carré D** (COMP-004) | Paliers/roulements (axe pivot partagé) |
 
 ## Mode snowboard (compression maximale)
 
-Concept clé : en compression maximale, le Pod + bras de carre + roue rentrée forment ensemble une **semelle de snowboard continue**.
+En compression maximale, le châssis AR + grille structurelle + bras de carré forment ensemble une **semelle de snowboard continue** :
 
 ```
-Vue latérale — Mode normal (roulage)
+Mode normal (roulage) :                Mode snowboard (compression max) :
 
-    ╔══════ POD ══════╗
-    ║                  ║
-    ║        🛞        ║  ← Roue dépasse
-    ╚══╗            ╔══╝
-       ║  Bras G    ║  Bras D
-       ⊳            ⊳      ← Roues coniques (écartées)
-
-
-Vue latérale — Mode snowboard (compression max)
-
-    ╔══════ POD ══════╗
-    ║       🛞        ║  ← Roue rentrée
-    ╠══════════════════╣
-    ║ SEMELLE CONTINUE ║  ← Pod + bras = surface unique
-    ╚══════════════════╝
-         ═══════════
-          Dune/Sol
+        ╱╲ Étrave                             ╱╲
+      ╱    ╲                                ╱    ╲
+    ╱ GRILLE ╲                            ╱ GRILLE ╲
+   ┃  (COMP-006) ┃                       ╠══════════╣
+   ┃     🛞       ┃  ← Roue dépasse      ║ SEMELLE  ║  ← Roue rentrée
+   ┃              ┃                       ║ CONTINUE ║
+   ┃━━━CHÂSSIS━━━━┃                       ║          ║
+   Bras G    Bras D   ← Écartés          ╚══════════╝
+                                          (contracté, glisse)
 ```
 
-### Contrainte de design critique
+### Contrainte de design — semelle continue
 
-Le débattement entre les bras, le pod et la roue comprimée doit être conçu de telle sorte qu'en **compression maximale** :
-- La roue est entièrement rentrée dans l'ouverture du pod
-- Les bras de carre sont rabattus contre le pod
-- La semelle plastique du pod + des bras forme une **surface unique continue**
-- L'ensemble contracté ressemble à la partie inférieure d'une semelle de snowboard
-- Permettant de glisser sur la dune comme un vrai snowboard
+Le châssis ouvert forme une semelle continue en compression max par :
+- **Grille structurelle** (COMP-006) : semelle avant et zone roue
+- **Châssis AR** (COMP-003) : semelle arrière
+- **Bras de carré** (COMP-004) : semelles latérales rabattues
+- **Jonctions** : jeux < 0.5mm entre les surfaces en compression max
 
-## Contraintes Fusion360
+## Contraintes Fusion 360
 
 - **Shell** : modélisation coque pour le châssis
-- **Contact Set** : pod ↔ bras de carre (surface de contact en compression)
-- **Interference check** : roue vs ouverture sur tout le débattement
+- **Contact Set** : châssis ↔ bras de carré (surface de contact en compression)
+- **Interference check** : roue 25" vs espace libre sur tout le débattement
 - **Section Analysis** : validation semelle continue en compression max
-- **Stress Analysis** : grille alu sous charge pilote + impact
+- **Stress Analysis** : châssis sous charge pilote + impact
 
 ## Fichiers source associés
 

@@ -1,9 +1,9 @@
 # DirtWing — Default system parameters
-# DuneCantilever MK1 v0.2.0
+# DuneCantilever MK1 v0.3.0 — Architecture châssis ouvert
 
 system:
   name: DuneCantilever_MK1
-  version: 0.2.0
+  version: 0.3.0
 
 pilot:
   mass_kg: 80
@@ -42,13 +42,60 @@ cantilever_arms:
   material: aluminum_7075_T6
   density_kg_m3: 2810
   yield_strength_MPa: 503
-  arm_length_mm: 180
+  arm_length_mm: 399       # validated Fusion 360 (was 410)
   arm_section_mm: [30, 15]  # rectangular tube
 
+cantilever_fork:
+  fork_spread_mm: 96       # écartement entre les 2 bras de fork
+  fork_gap_mm: 60          # espace libre entre les 2 bras
+  fork_split_x_mm: 75      # distance pivot → point de séparation
+  fork_thickness_mm: 25    # épaisseur de chaque bras de fork
+
 wheel:
-  diameter_mm: 250
+  diameter_mm: 635          # 25" — resized Fusion 360 (was 144)
+  radius_tire_mm: 317.5
+  radius_rim_mm: 250        # estimated 20" rim
+  tire_width_mm: 100
   tire_pressure_bar: 2.5
   contact_stiffness_N_mm: 200
+
+# Geometry — v7 châssis ouvert
+geometry:
+  L_total_mm: 2496          # elongation x1.95 (inchangé)
+  W_total_mm: 525           # width x0.75 (inchangé)
+
+  # Châssis arrière (ex-pod monolithique)
+  pod_length_mm: 250        # was 664 → réduit (châssis AR compact)
+  pod_width_mm: 381         # was 207 → élargi (châssis AR)
+
+  # Grille structurelle (COMP-006)
+  grille:
+    total_length_mm: 1400
+    width_min_mm: 96        # = fork_spread
+    width_max_mm: 200       # section élargie zone roue
+    prow_half_angle_deg: 20
+    thickness_mm: 8
+    shear_gap_mm: 3         # jeu cisaillement grille/bras
+
+  # Bras de carré
+  bras_carre_length_mm: 1799
+  bras_carre_angle_deg: 4.1
+  bras_carre_walk_width_mm: 120  # largeur zone marche
+
+  # Axes et positions
+  axe_ar_mm: -800           # shared rear axis (cantilever + bras carre)
+  cantilever_length_mm: 399 # was 410
+  monowheel_x_mm: -401      # axe_ar + cantilever (was -390)
+
+  # Cônes et triangle de stabilité
+  cone_x_mm: 995            # cone position AV
+  cone_spread_mm: 255       # inter-cone distance (base triangle)
+  cone_diameter_mm: 85
+  triangle_height_mm: 1396  # cones → roue (995 + 401)
+  triangle_area_mm2: 178000 # approx
+
+  elongation: 1.95
+  width_factor: 0.75
 
 kitewing:
   area_m2: 4.0
@@ -67,7 +114,7 @@ gnn:
   epochs: 200
   scheduler: cosine_annealing
 
-# Optimization config  
+# Optimization config
 optimization:
   method: NSGA-II
   n_trials: 500
@@ -78,4 +125,4 @@ optimization:
   constraints:
     - max_stress_MPa: 400  # < yield for safety factor
     - min_letoff_percent: 60
-    - max_total_mass_kg: 8.0  # system without pilot/wing
+    - max_total_mass_kg: 9.0  # was 8.0 — revised for 25" wheel + structural grille
