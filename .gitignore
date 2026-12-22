@@ -42,3 +42,9 @@ tensorboard_logs/
 # Secrets
 .env
 .env.*
+
+# CAO SolidCraft : le modèle est régénérable par rejeu des scripts cad/solidcraft/dwNN_*.py
+cad/solidcraft/model/*.sc
+cad/solidcraft/model/*.sc.bak
+cad/solidcraft/fusion_port/model/*.sc
+cad/solidcraft/fusion_port/model/*.sc.bak
