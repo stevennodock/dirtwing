@@ -892,3 +892,26 @@ Règles communes `livrables/nomenclature/REGLES_NOMENCLATURE.md` (proposition à
 Calcul `st72`, dessin `st73` → `nageoire-legere.sc` : 429 g pièce (546 g au premier dessin), 180 mm de large, 67 cm de long, cinq vis M6 alu par côté, goussets à la place de la languette. 5 contrôles, 0 écart. Pas encore posée sur le siège ; une vis de plus sous le pied arrière demandée à Gaspard ; essai de charge à prévoir. Traverses de la patte : alu acheté, à lister plus tard.
 
 ---
+
+## Échange 85 — essais de la version 11, version 12 lancée, session mémorisée (2026-12-27, 22 h 50)
+
+**User:**
+> considère que la nageoire est OK et donne le signal dès que siege-selle-11.sc est finalisée
+> crée la version majeure « siège 11 » dès que c'est vérifié
+> pose la nageoire légère sur le siège dans la version 12
+> mémorise la session
+
+**Claude:**
+Version 11 : mouvement enregistré 30/30, mât à 0, ±10 et ±21 deg bons ; ±30 et ±42 en cours. Version 12 : script `st74_siege_nageoires.py` écrit, construction et essais en file. Sixième vis impossible (tube du tampon de Gaspard) ; M8 proposé pour deux vis. Mémoire mise à jour avec le point de reprise.
+
+---
+
+## Échange 86 — version majeure « siège 11 » (2026-12-27, 23 h)
+
+**User:**
+> crée la version majeure « siège 11 » dès que c'est vérifié ; donne le signal dès le calcul terminé
+
+**Claude:**
+Version 11 vérifiée : mouvement enregistré 30/30 ; mât à 0, ±10, ±21, ±30, ±42 deg pour trois inclinaisons, aucun contact des cale-pieds. 54 contrôles de mât, 1 écart de réglage : à +30/-15 le mât s'arrête à 31,7 deg (tolérance 1,5), sans contact. Signal donné à Steven et à Gaspard ; instantané et étiquette `siege-v11`.
+
+---
