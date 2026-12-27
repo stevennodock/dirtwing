@@ -870,3 +870,25 @@ Version majeure « siège 10 » : commit ff7240c, étiquette `siege-v10` (sans s
 Version 11 en cours (`st69_siege_calles.py`) : version 10 avec ces cale-pieds, sans liaison de réglage.
 
 ---
+
+## Échange 83 — nomenclature, BOM, masse et budget (2026-12-27)
+
+**User:**
+> nomenclature logique avec la BOM, diagnostic de complétude, étude des perçages, masse sans l'aile ; presse de garagiste, CNC et impression 3D en ligne ; un an minimum, budget réparti sous un seuil ; transmettre à Gaspard, avec la règle du comptage par script
+
+**Claude:**
+Règles communes `livrables/nomenclature/REGLES_NOMENCLATURE.md` (proposition à valider), comptage `studies/st71_bom_skippy.py` → `BOM_skippy.csv` : 90 lignes, 24,3 kg provisoires sans l'aile, 23 éléments absents du modèle, 13 à préciser. Directives transmises à Gaspard. Prix et seuil : à faire. Version 11 : essai de lacet corrigé (le pied se soulevait de 97 mm), à repasser.
+
+---
+
+## Échange 84 — nageoire légère validée (2026-12-27)
+
+**User:**
+> nageoires en mousse PU, entretoises minces et toile de verre, 450 g au plus sinon on réduit, boulons alu ; deux presses de 4 t ; traverses en verre pressé sans cuisson
+> oui réduit la nageoire
+> oui je valide la nageoire, et on listera l'alu dans la BOM plus tard
+
+**Claude:**
+Calcul `st72`, dessin `st73` → `nageoire-legere.sc` : 429 g pièce (546 g au premier dessin), 180 mm de large, 67 cm de long, cinq vis M6 alu par côté, goussets à la place de la languette. 5 contrôles, 0 écart. Pas encore posée sur le siège ; une vis de plus sous le pied arrière demandée à Gaspard ; essai de charge à prévoir. Traverses de la patte : alu acheté, à lister plus tard.
+
+---
