@@ -10,7 +10,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 MODEL_DIR = os.path.join(HERE, "model")
-MODEL = os.path.join(MODEL_DIR, "dirtWing.sc")
+# Un composant peut vivre dans son propre fichier (essai d'assemblage, étude st18) : DIRTWING_MODEL
+# désigne alors le fichier que les scripts ouvrent et enregistrent, toujours sous model/.
+MODEL = os.path.join(MODEL_DIR, os.environ.get("DIRTWING_MODEL") or "dirtWing.sc")
 
 # SolidCraft construit depuis les sources n'installe pas de solidcraft-cli :
 # le lanceur voisin fait tourner l'application en mode CLI. Sans effet si
@@ -201,7 +203,9 @@ def to_component(d, name, prefix, grounded=False):
     Le premier composant d'un modèle est fixé d'office par SolidCraft : on dit
     donc toujours `grounded` explicitement."""
     d.call("component.create", name=name, parent="root", activate=False, grounded=grounded)
-    d.call("component.move_features", features=features(d, prefix), component=name)
+    names = features(d, prefix)
+    for i in range(0, len(names), 1000):             # component.move_features : 1000 fonctions au plus par appel
+        d.call("component.move_features", features=names[i:i + 1000], component=name)
 
 
 def joints(d):
@@ -236,6 +240,36 @@ def purge_wheel(d):
 def purge_swing(d):
     """Retire la structure du bras oscillant (ce que dw03_swingarm construit)."""
     return delete_component(d, "dw-swing") + delete_features(d, "dw-swing-")
+
+
+RIG_PARTS = ("hs", "sw", "hsm", "a", "am", "b1", "b", "balh1", "balh2", "bal", "c1", "c2", "c", "csm", "el", "er", "palh", "pal", "m1", "m",
+             "hl", "hr", "hlm", "hrm", "ql", "qr", "prh1", "prh2", "pr", "pnw", "pc1", "pgl", "pgr", "pngh", "png",
+             "bs", "cs", "cb", "ps")       # les quatre derniers : anciens noms, gardés pour la purge
+
+
+def purge_rig(d):
+    """Retire le gréement sous le pont (ce que dw11c_rigging construit) : pièces fixes, pièces mobiles et leurs liaisons."""
+    n = sum(1 for x in RIG_PARTS if delete_component(d, "dw-rig-" + x))
+    return n + (1 if delete_component(d, "dw-rig") else 0) + delete_features(d, "dw-rig-")
+
+
+def purge_pod(d):
+    """Retire le pod théorique (ce que dw04_pod construit) et ce qui s'y accroche en aval : la butée de détente
+    (dw11b_droop_stop) puis le châssis en échelle (dw04b_frame), dont les fonctions retaillent la planche."""
+    n = purge_rig(d) + (1 if delete_joint(d, "dw-j-droop-arm") else 0) + (1 if delete_component(d, "dw-droop-arm") else 0) + (1 if delete_component(d, "dw-droop") else 0)
+    n += delete_features(d, "dw-droop-") + delete_features(d, "dw-droopcut-")
+    n += (1 if delete_component(d, "dw-frame") else 0) + delete_features(d, "dw-frame-") + delete_features(d, "dw-framecut-")
+    return n + delete_component(d, "dw-pod") + delete_component(d, "dw-skin") + delete_features(d, "dw-pod-") + delete_features(d, "dw-skin-")
+
+
+def purge_wings(d):
+    """Retire les bras d'aile théoriques (ce que dw05_wings construit)."""
+    return sum(delete_component(d, n) for n in ("dw-wing", "dw-wing-l", "dw-wing-r")) + delete_features(d, "dw-wing-")
+
+
+def purge_mast(d):
+    """Retire le pied de mât théorique (ce que dw06_mast construit)."""
+    return delete_component(d, "dw-mast") + delete_features(d, "dw-mast-")
 
 
 def occurrence(d, name):

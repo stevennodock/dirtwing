@@ -49,6 +49,17 @@ STUDY = {   # mm
     "band_gap": 0.3,          # jeu de fonctionnement entre bande de contact et lame
     "plate_fill": 0.4,        # part de matière restante dans les joues après évidement (non modélisé)
 }
+# Paramètres du bras à lames, figés ici le 2026-12-22 : ce bras a quitté le modèle (bras affiné),
+# l'étude de compression est conservée pour la spécification du pied de mât.
+FROZEN = {"blade_pin_height": 80.0, "blade_pin_inset": 60.0, "cam_axle_d": 18.0,
+          "swing_pivot_z": 250.0, "swing_arm_depth": 70.0, "swing_axle_height_ratio": 0.5, "swing_panel_inner_y": 92.0,
+          "swing_bay": 150.0, "swing_lug": 45.0, "swing_chord_d": 16.0, "swing_chord_wall": 1.5, "swing_web_d": 10.0,
+          "swing_web_wall": 1.0, "swing_tie_clear": 10.0, "swing_cam_s0": 45.0, "swing_cam_flange": 3.0,
+          "swing_cam_side_gap": 3.0, "swing_flange_t": 2.0, "swing_flange_gap": 3.0, "swing_flange_lip": 3.0,
+          "swing_flange_overlap": 12.0, "swing_ptfe_t": 1.5, "swing_guide_play": 0.3, "swing_pass_clear": 5.0,
+          "swing_cable_d": 2.5, "swing_pivot_d": 20.0, "swing_pass_axle_d": 12.0, "swing_lug_t": 22.0, "swing_lug_skin": 3.0,
+          "swing_lug_wall": 4.0, "swing_lug_boss": 6.0, "swing_lug_rib_h": 3.0, "swing_lug_rib_w": 5.0,
+          "swing_lug_window_min": 5.0, "swing_lug_window_max": 30.0, "swing_screw_d": 5.0}
 VARIANTS = {"C": ("chape 80 / 60, flasques entre membrure haute et membrure intermediaire, bras conventionnel", {}, {}, {})}
 RHO_CARBON, RHO_ALU = 1.6e-3, 2.7e-3      # g/mm3
 RHO_BAND = {"ABS": 1.05e-3, "PTFE": 2.2e-3}
@@ -272,7 +283,8 @@ def main():
     for name, got, want, tol in dw_blade.self_check():
         print("{:6s} solveur de lame, {} : {:.2f} (attendu {:.2f})".format("OK" if abs(got - want) <= tol * abs(want) else "ECART", name, got, want))
     with dw.open_model() as d:
-        v = dw.values(d)
+        v = {k: val for k, val in dw.values(d).items() if not k.startswith("swing_")}
+        v.update(FROZEN)
         if "dw-wheel-tire" not in dw.bodies(d):
             print("Roue absente : lancer dw01_parameters puis dw02_wheel.")
             return 1

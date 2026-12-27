@@ -48,3 +48,7 @@ cad/solidcraft/model/*.sc
 cad/solidcraft/model/*.sc.bak
 cad/solidcraft/fusion_port/model/*.sc
 cad/solidcraft/fusion_port/model/*.sc.bak
+
+# Modèles SolidCraft régénérables par les scripts (non commités)
+cad/solidcraft/model/
+cad/solidcraft/fusion_port/model/

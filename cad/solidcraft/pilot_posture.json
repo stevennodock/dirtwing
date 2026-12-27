@@ -1,0 +1,29 @@
+{
+  "_comment": "Posture du mannequin donnee par Steven dans l'application le 2026-12-24 (echange 101), relevee par joint.list sans enregistrer. Points articulaires en repere monde (mm), pod en croisiere (dessous a Z = 474). Taille 1960. b = jambe arriere, f = jambe avant.",
+  "pilot_height": 1960,
+  "points": {
+    "ank-b": [-547.46, 218.51, 746.44],
+    "knee-b": [-287.32, -75.49, 1026.39],
+    "hip-b": [42.34, 117.92, 1317.10],
+    "hip-f": [162.09, 226.86, 1368.97],
+    "knee-f": [360.31, -133.13, 1120.57],
+    "ank-f": [307.73, 55.23, 589.75],
+    "waist": [75.14, 176.74, 1396.40],
+    "sh-b": [-108.56, 117.98, 1895.88],
+    "el-b": [-361.86, 6.50, 2133.19],
+    "sh-f": [53.74, -185.46, 1790.13],
+    "el-f": [59.66, -527.99, 1914.81]
+  },
+  "joint_values": {
+    "stand": [218.507, -13.747, -7.846],
+    "knee-b": 31.556, "knee-f": 73.775, "elbow-b": -11.307, "elbow-f": 4.813
+  },
+  "interferences_cm3": {
+    "shank-b / pod-shell (bourrelet de tibia actuel)": 38.7,
+    "foot-b / swing-side-l": 5.4,
+    "foot-f / pod-shell": 171.0,
+    "foot-f / wheel-env": 32.3,
+    "shank-f / pod-shell": 25.6,
+    "shank-f + knee-f / mast-r-leg": 22.2
+  }
+}
