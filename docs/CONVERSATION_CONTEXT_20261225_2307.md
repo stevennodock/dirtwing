@@ -815,3 +815,11 @@ Pieds : Gaspard a relevé la pose de Steven (20 h 30). Elle ne tient pas sur tou
 **User :** pas d'essai d'une vraie lame, l'atelier n'est pas encore accessible ; élargir un petit peu les nageoires pour écarter le pied arrière de la roue, et protéger leur arête tranchante par un cordage plastique collé ou un rail plastique léger qui amortit ; faire un commit de mon travail ; qui fait le commit de Gaspard ?
 
 **Claude :** commit de mes seuls fichiers (études du siège, journal, fiche d'interface) ; Gaspard fera le sien. Nageoires élargies et bordées dans la version 10.
+
+---
+
+## Échange 78 — version majeure « siège 9 »
+
+**User :** committer un instantané des modèles SolidCraft à chaque version majeure, en lui demandant s'il faut en créer une ; puis « crée la version majeure « siège 9 » ».
+
+**Claude :** instantané de `siege-selle-9.sc` et `tibia-arc-2.sc`, étiquette `siege-v9`. Règle gardée en mémoire. Version 10 toujours en essais (creux de 5 mm au dos de la coque pour laisser passer la came de cheville).
