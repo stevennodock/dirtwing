@@ -822,4 +822,38 @@ Pieds : Gaspard a relevé la pose de Steven (20 h 30). Elle ne tient pas sur tou
 
 **User :** committer un instantané des modèles SolidCraft à chaque version majeure, en lui demandant s'il faut en créer une ; puis « crée la version majeure « siège 9 » ».
 
-**Claude :** instantané de `siege-selle-9.sc` et `tibia-arc-2.sc`, étiquette `siege-v9`. Règle gardée en mémoire. Version 10 toujours en essais (creux de 5 mm au dos de la coque pour laisser passer la came de cheville).
+**Claude :** instantané de `siege-selle-9.sc` et `tibia-arc-2.sc` (commit f76c49d ; pas d'étiquette git : la clé de signature GPG manque). Règle gardée en mémoire. Version 10 toujours en essais (creux de 5 mm au dos de la coque pour laisser passer la came de cheville).
+
+---
+
+## Échange 79 — signal à Gaspard et étiquettes sans signature
+
+**User :** donner le signal à Gaspard dès que `siege-selle-10.sc` est vérifié ; pour Git, ne pas utiliser de signature.
+
+**Claude :** étiquette `siege-v9` posée sans signature sur f76c49d. Signal à Gaspard prévu après les six essais, la roue et la réouverture.
+
+## Échange 80 — Cale-pieds avant simplifiés, palonnier en joncs (2026-12-27)
+
+**User:**
+> On va simplifier les calle pieds avant : réglage en inclinaison statique avec des vis, plateau plus ergonomique avec des courbes, sangle large façon planche à voile avec néoprène, palonnier évidé en fibre de verre et joncs.
+> Pour les joncs et leurs connecteurs plastiques tu as le projet détaillé du bras oscillant : combinée avec des platines alu.
+
+**Claude:**
+Nouvelle étude `studies/st68_cale_pied.py` -> `model/theoric/cale-pied-avant.sc` (indépendant du siège, à valider avant pose).
+- plateau galbé + tapis, deux vis M8 de réglage devant, appui arrière sur rondelle bombée ; sangle de 58 mm gainée de néoprène, équerres alu ;
+- palonnier : 4 joncs de verre par bras (10 puis 12 mm), connecteurs du bras oscillant (`dw_arm._sleeve`), platines alu à chapeaux, languette alu 36 x 18 mm imposée par la fenêtre du puits à galets ;
+- calculs (choc x2) : joncs 229 MPa / 250, collage du coude 9,3 / 10, connecteur 28 / 40, languette 253 / 330 ; limites en hypothèse ;
+- 1,73 kg par côté (ancienne calle environ 1,80), platines encore pleines ; contacts avec `siege-selle-9` vérifiés au repos seulement ;
+- premier essai (manchons moulés et bandes croisées) abandonné à la demande de Steven.
+Version 10 : jeu selle / came mesuré à 2 mm à l'arrêt bas, creux porté de 5 à 6,5 mm ; essais en cours. Écart signalé : cheville arrière 6,1 deg hors amplitude (`lacet3`).
+
+---
+
+## Échange 81 — `siege-selle-10.sc` vérifié, signal donné à Gaspard (2026-12-27)
+
+**Claude:**
+Essai principal : 68 contrôles, 0 écart ; jeu selle / came 4 mm à l'arrêt bas ; descente et trois essais de lacet sans écart (creux de 5 mm, moins favorable). Écart restant : cheville arrière du pilote 6,1 deg hors amplitude pour 5 tolérés (`lacet3`), signalé à Steven.
+Roue et garde-roue libres pour le siège, les cames et les nageoires ; réouverture sans conflit ; versions 7, 8, 9 inchangées. Mât tourné seul à la souris : le pied arrière libre entre dans la roue (déjà vrai en version 9), jamais dans le mouvement enregistré.
+Signal envoyé à Gaspard (trois liens à brancher, nageoires et platines à contrôler). Version majeure « siège 10 » à proposer à Steven.
+
+---
