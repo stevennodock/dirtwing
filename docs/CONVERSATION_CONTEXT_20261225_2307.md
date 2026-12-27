@@ -857,3 +857,16 @@ Roue et garde-roue libres pour le siège, les cames et les nageoires ; réouvert
 Signal envoyé à Gaspard (trois liens à brancher, nageoires et platines à contrôler). Version majeure « siège 10 » à proposer à Steven.
 
 ---
+
+## Échange 82 — cale-pieds évidés, version majeure « siège 10 », fibre de verre noire (2026-12-27)
+
+**User:**
+> pour l'évidement des platines reprendre la technologie du bras oscillant ; ok pour la sangle par velcro ; commit et snapshot V10
+> Parfait pour les cale-pieds et leur support ; tubes en noir ; transmets à Gaspard
+> fibre de verre tinté en noir
+
+**Claude:**
+Version majeure « siège 10 » : commit ff7240c, étiquette `siege-v10` (sans signature). Cale-pieds : platines du haut en deux demi-coquilles (`dw_arm._organic_half`), platine du pied en une pièce à branches nervurées, rabat velcro ; 1,40 kg par côté. Appui restant : rondelle arrière sur sa platine (40 mm3), velcro pressé dans le néoprène (0,3 mm). Pièces renommées `sa-cale-…` à la demande de Gaspard (`cp-` est pris par ses roues en plumes) ; son contrôle st70 : 30 poses sans contact avec le module de roulage.
+Version 11 en cours (`st69_siege_calles.py`) : version 10 avec ces cale-pieds, sans liaison de réglage.
+
+---
