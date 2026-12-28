@@ -915,3 +915,14 @@ Version 11 : mouvement enregistré 30/30, mât à 0, ±10 et ±21 deg bons ; ±3
 Version 11 vérifiée : mouvement enregistré 30/30 ; mât à 0, ±10, ±21, ±30, ±42 deg pour trois inclinaisons, aucun contact des cale-pieds. 54 contrôles de mât, 1 écart de réglage : à +30/-15 le mât s'arrête à 31,7 deg (tolérance 1,5), sans contact. Signal donné à Steven et à Gaspard ; instantané et étiquette `siege-v11`.
 
 ---
+
+## Échange 87 — version 12 : la nageoire légère est sur le siège (2026-12-28, 1 h 20)
+
+**User:**
+> pose la nageoire légère sur le siège dans la version 12
+> donne le signal dès le calcul terminé
+
+**Claude:**
+`siege-selle-12.sc` construit par `st74_siege_nageoires.py` : version 11 + nageoires légères (430 g pièce sans les vis, cinq vis par côté, M6 provisoires). Pose : 6 contrôles, 0 écart. Mouvement enregistré : 30 pas sur 30. Mât à 0, ±10, ±21, ±30, ±42 deg pour trois inclinaisons : 54 contrôles, 1 écart de réglage déjà vu en version 11 (31,7 deg au lieu de 30, sans contact). Versions 7 à 11 intactes. Signal donné à Steven et à Gaspard. Non testé : la version 12 avec la roue et les ailes de Gaspard (il l'a fait sur la 11 : 45 et 24 poses, seul contact un point de repère déjà connu). En attente de Steven : remplacement du siège 10 dans l'ensemble, version majeure « siège 12 ».
+
+---
