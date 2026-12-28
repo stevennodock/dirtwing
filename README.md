@@ -120,4 +120,6 @@ Ce projet est issu d'une session de design avec Claude (Anthropic), partant de l
 
 ## Licence
 
-À définir — projet en phase de conception.
+Licence Éphénotype 0.4 (`LicenseRef-Ephenotype-0.4`), à compter de la première version scellée `ephen-v0.12.0`. Voir `NOTICE-EPHENOTYPE.md`.
+
+Projet en phase de conception : aucun essai physique n'a été fait.

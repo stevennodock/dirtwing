@@ -8,7 +8,7 @@ version = "0.2.0"
 description = "Cantilever monowheel simulation with GNN and compound cam optimization"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "TBD"}
+license = {text = "LicenseRef-Ephenotype-0.4"}
 authors = [
     {name = "Steve"},
 ]
