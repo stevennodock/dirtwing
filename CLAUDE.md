@@ -2,15 +2,25 @@
 
 ## Projet
 
-**DirtWing** — Cantilever monowheel à cames compound avec double lame fibre de verre et couplage kitewing.
-Système mécanique hybride terre/air pour carving sur dune et vol de pente, avec optimisation par réseaux de graphes (GNN) et agent coordinateur IA.
+**DirtWing** — Véhicule monowheel tout terrain équilibré avec une aile, dont le pilote est porté par une patte repliable à lames
+de ressort. Conception commencée en février 2026, reprise en décembre 2026 sous SolidCraft par scripts rejouables.
+
+## Ce qui fait foi
+
+1. Les cotes : `cad/solidcraft/dw01_parameters.py` (module de roulage) et les études `cad/solidcraft/studies/` (patte et siège).
+2. Les décisions : les journaux `docs/CONVERSATION_CONTEXT_*.md`, du plus récent au plus ancien.
+3. Les SPEC-001 à SPEC-016 ci-dessous datent de février 2026. **En cas d'écart, les études l'emportent** ; le statut de chaque
+   SPEC dit ce qui l'a remplacée.
+
+Aucun essai physique n'a été fait : écrire « calculé » ou « conçu pour », jamais « mesuré » ni « prouvé ».
 
 ## Objectifs
 
-1. **Concevoir** un monowheel à suspension compound bow (let-off 65-80%) capable d'absorber les impacts d'atterrissage et de restituer l'énergie en catapulte
-2. **Simuler** le système complet (mécanique, aéro, fatigue) via un pipeline GNN (MeshGraphNets / PyTorch Geometric)
-3. **Optimiser** les géométries critiques (profil came, épaisseur lame, ratio poulie) par optimisation multi-objectif Pareto (NSGA-II)
-4. **Coordonner** le tout par un agent IA (Claude API) capable de transformer une requête floue en chaîne de simulation
+1. **Concevoir** une patte repliable de 1603 à 534 mm, conçue pour absorber l'atterrissage et restituer l'énergie, sans mécanisme
+   dans le passage des pieds
+2. **Relier** la patte, la roue et les ailes basses par un brin commun
+3. **Vérifier** chaque étape par un script qui se rejoue et contrôle ses résultats
+4. **Plus tard** : simuler et optimiser l'ensemble par un pipeline GNN et un agent coordinateur (projet de février 2026)
 
 ## Stack technique
 
@@ -24,7 +34,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 
 ---
 
-## Specs — SpecKit
+## Specs — SpecKit (février 2026)
 
 ### SPEC-001 : Système de cames compound
 
@@ -43,7 +53,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Modèle** | `F_pilote(x) = F_lame(x) × (r_eff(θ(x)) / r_câble)` |
 | **GNN** | `gnn_cam_profile` |
 | **Fichiers** | `src/gnn_modules/cam_profile.py`, `src/simulation/compound_cam.py` |
-| **Statut** | 60% — modèle analytique fonctionnel, GNN non implémenté |
+| **Statut** | Remplacée — deux cames et deux câbles croisés sur la patte (`st25_tibia_arc.py`), puis cames ovales à deux gorges (`st64`, `st67`) |
 
 ### SPEC-002 : Double lame fibre de verre
 
@@ -60,7 +70,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Variable d'optimisation** | Profil épaisseur e(l) le long de la lame |
 | **GNN** | `gnn_structural` (MeshGraphNet) |
 | **Fichier** | `src/simulation/blade_spring.py` |
-| **Statut** | 0% — stub |
+| **Statut** | Remplacée — deux lames d'échasse relevées, qui forment le segment central de la patte ; contrainte limitée à 500 MPa, module de 40 GPa supposé (`dw_blade.py`, `st25`) |
 
 ### SPEC-003 : Poulie centrale différentielle
 
@@ -75,7 +85,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Effet** | ABS mécanique passif — anti-verrouillage en carving |
 | **Variable d'optimisation** | Ratio transfert pour carving fluide |
 | **Fichier** | `src/simulation/pulley_coupling.py` |
-| **Statut** | 0% — stub |
+| **Statut** | Non reprise — la patte, la roue et les ailes basses sont reliées par un brin commun (`docs/INTERFACE_PIED_DE_MAT.md`) |
 
 ### SPEC-004 : Bras cantilever
 
@@ -90,7 +100,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Roulements** | Needle bearings |
 | **Variable d'optimisation** | Topologie — masse min / rigidité max |
 | **Fichier** | (pas de fichier dédié) |
-| **Statut** | 0% |
+| **Statut** | Remplacée — bras oscillant de 600 mm en treillis carbone (`dw_arm.py`) |
 
 ### SPEC-005 : Monowheel
 
@@ -104,7 +114,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Raideur contact** | 200 N/mm |
 | **GNN** | `gnn_contact` (impact & rebond) |
 | **Fichier** | `src/gnn_modules/contact.py` |
-| **Statut** | 0% — stub |
+| **Statut** | Remplacée — roue arrière de motocross, pneu 110/90-19 de 690 mm environ (`dw01_parameters.py`, `dw02_wheel.py`) |
 
 ### SPEC-006 : Couplage pilote / harnais
 
@@ -117,7 +127,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Utilisation poids** | Compression via let-off des cames |
 | **Connexion kitewing** | Spreader bar |
 | **Variable d'optimisation** | Hauteur et angle du point d'attache |
-| **Statut** | 0% |
+| **Statut** | Remplacée — siège sur patte repliable, version 12 (`st74_siege_nageoires.py`) |
 
 ### SPEC-007 : Kitewing (aile delta rigide)
 
@@ -133,7 +143,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Fonction** | 3e ressort aérodynamique |
 | **GNN** | `gnn_aero` (surrogate model XFOIL/OpenFOAM) |
 | **Fichier** | `src/gnn_modules/aero.py` |
-| **Statut** | 0% — stub |
+| **Statut** | Ébauche — surface de 4 m² gardée, forme relevée sur photos (`st27_kitewing.py`) |
 
 ### SPEC-008 : GNN Structural (MeshGraphNet)
 
@@ -225,7 +235,7 @@ Système mécanique hybride terre/air pour carving sur dune et vol de pente, ave
 | **Méthode** | NSGA-II via Optuna + pymoo |
 | **Trials** | 500 |
 | **Objectifs Pareto** | min masse, max énergie rebond, max durée vie fatigue |
-| **Contraintes** | stress < 400 MPa, let-off > 60%, masse totale < 8 kg |
+| **Contraintes** | stress < 400 MPa (500 MPa retenus depuis pour les lames), let-off > 60%, masse totale < 8 kg |
 | **Variables** | r(θ), e(l), ratio poulie, géométrie bras, point attache |
 | **Évaluateur** | Chaîne GNN (~100ms vs ~10min FEM) |
 | **Fichier** | `src/simulation/optimizer.py` |

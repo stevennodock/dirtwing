@@ -1,125 +1,69 @@
-# DirtWing 🪁🛞
+# DirtWing
 
-**Cantilever monowheel à cames compound avec double lame fibre de verre et couplage kitewing**
+**Véhicule monowheel tout terrain équilibré avec une aile, dont le pilote est porté par une patte repliable à lames de ressort.**
 
-> Système mécanique hybride terre/air pour carving sur dune et vol de pente, 
-> avec optimisation par réseaux de graphes (GNN) et agent coordinateur IA.
+> **Projet en conception.** Tout ce qui suit est calculé ou dessiné. Aucun prototype n'a été construit ni essayé.
 
-## Concept
+## Le principe
 
-Un snowboard/mountainboard monowheel équipé de :
-- **2 lames de ressort en fibre de verre** (type échasses urbaines) disposées symétriquement
-- **Cames excentriques asymétriques** (principe arc compound) pour let-off du poids pilote
-- **Poulie centrale différentielle** couplant les deux lames (transfert d'énergie G/D)
-- **2 bras cantilever articulés** reliant le monowheel aux lames
-- **Harnais pilote** utilisant le poids (80kg) comme force de compression
-- **Kitewing** (aile delta rigide) pour vols de pente et décollage catapulte
+Une planche roule sur une seule roue. Le pilote est assis sur une patte repliable, tient une aile, et dirige l'engin en déplaçant
+son poids de côté, comme sur un surf ou un snowboard.
 
-## Architecture technique
+La patte est le cœur du projet. Elle se replie de 1603 à 534 mm et est conçue pour absorber l'atterrissage et restituer l'énergie :
 
-```
-┌─────────────────────────────────────────────────────┐
-│                    AGENT COORDINATEUR                │
-│         (Claude API + MCP Skills + SpecKit)          │
-│  Requête floue → Spec structurée → DAG simulation   │
-└──────────────┬──────────────────────┬───────────────┘
-               │                      │
-    ┌──────────▼──────────┐ ┌────────▼────────────┐
-    │   DATA PIPELINE     │ │  OPTIMIZATION LOOP   │
-    │  Video → ActionMesh │ │  Optuna / NSGA-II    │
-    │  FEM → PyG Graph    │ │  Pareto: mass/energy  │
-    │  Capteurs → Calib   │ │         /fatigue      │
-    └──────────┬──────────┘ └────────┬────────────┘
-               │                      │
-    ┌──────────▼──────────────────────▼───────────┐
-    │              GNN MODULES (PyG)               │
-    │                                              │
-    │  gnn_cam_profile    → profil excentrique     │
-    │  gnn_structural     → déformation lames      │
-    │  gnn_contact        → impact & rebond        │
-    │  gnn_kinematics     → cinématique multi-corps│
-    │  gnn_aero           → forces kitewing        │
-    │  gnn_fatigue        → durée de vie composite │
-    └──────────────────────────────────────────────┘
-```
+1. **Les lames portent et font ressort.** Deux lames d'échasse forment le segment central. Elles sont chargées d'un axe à l'autre,
+   et fléchissent.
+2. **Deux câbles croisés** relient chacun une came à l'articulation opposée. Ils imposent le même angle aux deux articulations,
+   sans bielle.
+3. **Un guidage télescopique** tient les lames dans le plan des cames, sans porter la charge.
 
-## Structure du projet
+Les câbles croisés entre cames existent déjà sur les arcs à poulies. L'apport revendiqué est leur emploi dans une patte porteuse
+repliable.
 
-```
-DirtWing/
-├── README.md                    # Ce fichier
-├── docs/
-│   ├── CONVERSATION_CONTEXT.md  # Contexte complet de la conversation initiale
-│   ├── ACTIONMESH_ANALYSIS.md   # Analyse du papier ActionMesh (arxiv 2601.16148)
-│   ├── SYSTEM_MECHANICS.md      # Mécanique détaillée du système DirtWing
-│   └── GNN_WORKFLOW.md          # Workflow PyG/MeshGraphNets
-├── specs/
-│   ├── dunecantilever_v0.2.json # Spec JSON agent-ready
-│   └── scenarios.json           # Scénarios de simulation
-├── artifacts/
-│   ├── workflow.jsx             # Architecture workflow interactive (React)
-│   └── dunecantilever-spec.jsx  # Spec interactive v0.2 (React)
-├── src/
-│   ├── gnn_modules/             # Modules GNN PyTorch Geometric
-│   │   ├── __init__.py
-│   │   ├── cam_profile.py       # GNN optimisation profil de came
-│   │   ├── structural.py        # GNN déformation lame (MeshGraphNet)
-│   │   ├── contact.py           # GNN impact & rebond
-│   │   ├── kinematics.py        # GNN cinématique multi-corps
-│   │   ├── aero.py              # GNN forces aérodynamiques
-│   │   └── fatigue.py           # GNN fatigue composite
-│   ├── agent/                   # Agent coordinateur
-│   │   ├── __init__.py
-│   │   ├── parser.py            # Parseur requête floue → spec
-│   │   ├── planner.py           # Planificateur DAG de simulation
-│   │   └── router.py            # Router GNN (Mixture of Experts)
-│   ├── data_pipeline/           # Acquisition et préparation données
-│   │   ├── __init__.py
-│   │   ├── video_extraction.py  # Video → mesh animé (ActionMesh pipeline)
-│   │   ├── fem_generation.py    # Génération données FEM (FEniCS)
-│   │   └── mesh_to_graph.py     # Mesh → PyG Graph Data
-│   └── simulation/              # Simulation et optimisation
-│       ├── __init__.py
-│       ├── compound_cam.py      # Modèle mécanique came compound
-│       ├── blade_spring.py      # Modèle lame fibre de verre
-│       ├── pulley_coupling.py   # Modèle poulie différentielle
-│       └── optimizer.py         # Boucle optimisation multi-objectif
-├── config/
-│   ├── default_params.yaml      # Paramètres par défaut du système
-│   └── gnn_config.yaml          # Configuration des modules GNN
-├── scripts/
-│   ├── setup.sh                 # Installation des dépendances
-│   └── train_gnn.py             # Script d'entraînement GNN
-├── requirements.txt             # Dépendances Python
-└── pyproject.toml               # Configuration projet Python
-```
+## État de la conception, décembre 2026
 
-## Démarrage rapide
+| Partie | État | Où regarder |
+|---|---|---|
+| Patte à lames et cames | Calculée ; se rejoue sans logiciel de CAO | `cad/solidcraft/studies/st25_tibia_arc.py` |
+| Siège, version 12 | Dessiné, avec cames ovales à deux gorges | `studies/st64_*`, `st67_*`, `st74_*` |
+| Roue de motocross, pneu 110/90-19 | Dessinée ; cotes à mesurer | `cad/solidcraft/dw01_parameters.py`, `dw02_wheel.py` |
+| Bras oscillant de 600 mm en treillis carbone | Dessiné | `cad/solidcraft/dw_arm.py` |
+| Liaison entre la patte, la roue et les ailes basses | Dessinée | `docs/INTERFACE_PIED_DE_MAT.md` |
+| Aile tenue par le pilote | Ébauche, 4 m² supposés | `studies/st27_kitewing.py` |
+| Simulation par réseaux de graphes et agent coordinateur | Projet de février 2026, presque tout reste à écrire | `src/`, `docs/GNN_WORKFLOW.md` |
+
+## Refaire le calcul
 
 ```bash
-# Cloner et installer
-cd DirtWing
-chmod +x scripts/setup.sh
-./scripts/setup.sh
-
-# Ou manuellement
-pip install -r requirements.txt
+python -m pip install numpy==2.2.3 scipy==1.17.0
+python cad/solidcraft/studies/st25_tibia_arc.py
 ```
 
-## Références
+Résultat attendu : `9 controles, 0 ecart(s)`, et 662,089 J pour le travail des lames comme pour celui du pilote.
 
-- **ActionMesh** : [arxiv.org/abs/2601.16148](https://arxiv.org/abs/2601.16148) — Animated 3D Mesh Generation with Temporal 3D Diffusion
-- **MeshGraphNets** : [github.com/google-deepmind/deepmind-research/tree/master/meshgraphnets](https://github.com/google-deepmind/deepmind-research/tree/master/meshgraphnets)
-- **MeshGraphNets PyTorch** : [github.com/echowve/meshGraphNets_pytorch](https://github.com/echowve/meshGraphNets_pytorch)
-- **TripoSG** : Image-to-3D backbone utilisé par ActionMesh
-- **PyTorch Geometric** : [pyg.org](https://pyg.org/)
+Les autres scripts de `cad/solidcraft/` demandent SolidCraft. Les modèles 3D ne sont pas fournis.
 
-## Contexte
+## Ce qui n'est pas démontré
 
-Ce projet est issu d'une session de design avec Claude (Anthropic), partant de l'analyse du papier ActionMesh et évoluant vers la conception d'un système mécanique complet avec pipeline de simulation par GNN. Voir `docs/CONVERSATION_CONTEXT.md` pour le contexte détaillé.
+- Le module de flexion et la contrainte admise des lames ne sont pas mesurés.
+- L'énergie réellement rendue et la durée de vie des lames ne sont pas démontrées.
+- Le calcul des lames compte un frottement nul. La conception suppose moins de 10 % environ au total, non mesuré.
+- La fixation des nageoires a une marge calculée très faible.
+- Le pilotage latéral et le rapport poids/puissance sont des effets visés.
+
+**Ne construisez pas et n'utilisez pas cet engin en vous fiant à ces seuls calculs.**
+
+## Lire le dépôt
+
+- `cad/solidcraft/` : la conception actuelle, sous forme de scripts. Les études sont numérotées dans l'ordre.
+- `docs/CONVERSATION_CONTEXT_*.md` : les journaux de travail, avec les décisions et les voies abandonnées.
+- `docs/SYSTEM_MECHANICS.md`, `livrables/COMPOSANTS.md`, `specs/`, `artifacts/`, `config/` : **la conception de février 2026**, avec
+  deux lames, des cames asymétriques et une poulie centrale. Elle est gardée comme trace du chemin, et n'est plus à jour.
+
+« Skippy », « Gaspard » et « Auguste » sont des sessions d'IA. Les idées, relevés et décisions sont de l'auteur ; les études et les
+scripts ont été écrits avec Claude (Anthropic).
 
 ## Licence
 
-Licence Éphénotype 0.4 (`LicenseRef-Ephenotype-0.4`), à compter de la première version scellée `ephen-v0.12.0`. Voir `NOTICE-EPHENOTYPE.md`.
-
-Projet en phase de conception : aucun essai physique n'a été fait.
+Licence Éphénotype 0.4 (`LicenseRef-Ephenotype-0.4`), à compter de la première version scellée, `ephen-v0.12.0`. Voir
+`NOTICE-EPHENOTYPE.md` (français) ou `NOTICE-EPHENOTYPE.en.md` (anglais).
