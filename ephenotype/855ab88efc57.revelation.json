@@ -1,0 +1,191 @@
+{
+ "format": "ephen-revelation/1",
+ "racine": "855ab88efc57de1c6e89f7bb65478138abf6a75112780e3dd31a531bd43da34d",
+ "partielle": true,
+ "elements": [
+  {
+   "element": {
+    "nom": "revendication-1",
+    "statut": "propose",
+    "valeur": "Une patte repliable dont le segment central est fait de deux lames de ressort travaillant à la fois comme structure porteuse et comme réserve d'énergie, chargées en compression pure entre deux articulations."
+   },
+   "sel": "c013eb847fcf49a75b6a1e65d178f227e1075a492ae8cdb80ccbde46cecb920c",
+   "chemin": [
+    [
+     "d",
+     "b5125321ea012ffbb4023d4ba377d9e8d10810b89378b097217d9478ad8d3c41"
+    ],
+    [
+     "g",
+     "cd2e3753dc42d9f9a571c96a4c2b9c2c97fd106f6a24395b571948d0bab967ab"
+    ],
+    [
+     "g",
+     "2acfb535f500706c59595166a8d1ceb63d1cff8c5a05d3ca2e925089f415d241"
+    ],
+    [
+     "g",
+     "ab0b4aa9b6ab03d7397fe6283e11d343ef49c47da7bb9454912b09b8d8f901d4"
+    ],
+    [
+     "d",
+     "218349a1af04def8368213c1e984c640ef9a80a863a317eed22a46e18c883461"
+    ],
+    [
+     "d",
+     "6f0133e4c5034b2bbfd61e035f0394f18032d70cd306dc60618551c8168ced19"
+    ],
+    [
+     "d",
+     "22932e12fe9158700eafa4e67418e8d52a6bac68626cb31b655f397b66ea3925"
+    ],
+    [
+     "d",
+     "66e34891b5c71959aca915d6ddacaf76ee4c0014021a310e70206382bb85332f"
+    ],
+    [
+     "d",
+     "680f36f52a76a64684afbe25d783b79d5dcd36757de4005044b0756f30b8b573"
+    ]
+   ]
+  },
+  {
+   "element": {
+    "nom": "revendication-2",
+    "statut": "propose",
+    "valeur": "Deux câbles croisés, chacun reliant une came portée par un segment voisin à l'articulation opposée, qui imposent le même angle aux deux articulations sans bielle."
+   },
+   "sel": "aad4821c701f72da685488c4a470e92c0ed9d0900dc5d116c0356b82ab5a37e8",
+   "chemin": [
+    [
+     "g",
+     "443d8ea52a8a1d3e40b9f16055637fbdba56d00ace9087aa131a0380a9532f0d"
+    ],
+    [
+     "g",
+     "cd2e3753dc42d9f9a571c96a4c2b9c2c97fd106f6a24395b571948d0bab967ab"
+    ],
+    [
+     "g",
+     "2acfb535f500706c59595166a8d1ceb63d1cff8c5a05d3ca2e925089f415d241"
+    ],
+    [
+     "g",
+     "ab0b4aa9b6ab03d7397fe6283e11d343ef49c47da7bb9454912b09b8d8f901d4"
+    ],
+    [
+     "d",
+     "218349a1af04def8368213c1e984c640ef9a80a863a317eed22a46e18c883461"
+    ],
+    [
+     "d",
+     "6f0133e4c5034b2bbfd61e035f0394f18032d70cd306dc60618551c8168ced19"
+    ],
+    [
+     "d",
+     "22932e12fe9158700eafa4e67418e8d52a6bac68626cb31b655f397b66ea3925"
+    ],
+    [
+     "d",
+     "66e34891b5c71959aca915d6ddacaf76ee4c0014021a310e70206382bb85332f"
+    ],
+    [
+     "d",
+     "680f36f52a76a64684afbe25d783b79d5dcd36757de4005044b0756f30b8b573"
+    ]
+   ]
+  },
+  {
+   "element": {
+    "nom": "revendication-3",
+    "statut": "propose",
+    "valeur": "Un guidage télescopique aligné sur les axes, qui tient les lames dans le plan des cames sans porter la charge."
+   },
+   "sel": "09f74dc9c1840cb0e4bbc06354a47d854d781dbbf23bb32abea456c47da67b57",
+   "chemin": [
+    [
+     "d",
+     "92e39b64250705eb22c8bc425f91516df858645c940adabe6bb0bdf2fe49373f"
+    ],
+    [
+     "d",
+     "eae381081cb878af293f13ec2658169203a4a1c5e88ef112848fc9b08a3dc78a"
+    ],
+    [
+     "d",
+     "3b4223a5433cd6aae70aab757f45b345da6a947be1f2cc626d6f44c1fa00bb3d"
+    ],
+    [
+     "d",
+     "9e725afea5dfb079b41bbf094241e14401355213dabf677d6a39165af51b194a"
+    ],
+    [
+     "g",
+     "000b37fdca3ff1f6e9b5d36ce3acdf6f705aa5cb79573c287585862e2dbc7e86"
+    ],
+    [
+     "d",
+     "6f0133e4c5034b2bbfd61e035f0394f18032d70cd306dc60618551c8168ced19"
+    ],
+    [
+     "d",
+     "22932e12fe9158700eafa4e67418e8d52a6bac68626cb31b655f397b66ea3925"
+    ],
+    [
+     "d",
+     "66e34891b5c71959aca915d6ddacaf76ee4c0014021a310e70206382bb85332f"
+    ],
+    [
+     "d",
+     "680f36f52a76a64684afbe25d783b79d5dcd36757de4005044b0756f30b8b573"
+    ]
+   ]
+  },
+  {
+   "element": {
+    "nom": "cle_publique",
+    "valeur": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU"
+   },
+   "sel": "08fa5af13d84536d1ce2a99b15911de788924f013dfc6bc03a079d3d8740b50e",
+   "chemin": [
+    [
+     "g",
+     "29fbf64dfc8dfdeace390dd5374c41e3f1aa6565d5d28086afee939426345226"
+    ],
+    [
+     "d",
+     "17f83f90ab7d919969c02ce1f36ebd15f34fe0b28bfb3360e5ded3c901adf23f"
+    ],
+    [
+     "d",
+     "9eeb713c237c835f50c33d20883d0ac56fd24680f82f0f4d7a5f5fdd22a019ff"
+    ],
+    [
+     "d",
+     "0c409d2d0f44ec51fa61867b476ceacb9dcbaab7c86b0c8967a54fd351364ef4"
+    ],
+    [
+     "d",
+     "218349a1af04def8368213c1e984c640ef9a80a863a317eed22a46e18c883461"
+    ],
+    [
+     "d",
+     "6f0133e4c5034b2bbfd61e035f0394f18032d70cd306dc60618551c8168ced19"
+    ],
+    [
+     "d",
+     "22932e12fe9158700eafa4e67418e8d52a6bac68626cb31b655f397b66ea3925"
+    ],
+    [
+     "d",
+     "66e34891b5c71959aca915d6ddacaf76ee4c0014021a310e70206382bb85332f"
+    ],
+    [
+     "d",
+     "680f36f52a76a64684afbe25d783b79d5dcd36757de4005044b0756f30b8b573"
+    ]
+   ]
+  }
+ ],
+ "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgDHgYUrRmEOl+F7xusvl5C0L5aj\npQMOYJcXrYvL4x1RQAAAAQZXBoZW4tcmV2ZWxhdGlvbgAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAEAV1MC9kCuxZXWI0lVsxdTir+gp+sNqSenBKp/ASDVsX7qP0I\nz2ikwVDaFRzHkXiLrxEnloAgT+wrE8AdArbc4P\n-----END SSH SIGNATURE-----\n"
+}

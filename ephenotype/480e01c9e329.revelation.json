@@ -1,0 +1,204 @@
+{
+ "format": "ephen-revelation/1",
+ "racine": "480e01c9e32981ef189df2081333e1dbddf76e43600915272898744b8f6527ad",
+ "partielle": true,
+ "elements": [
+  {
+   "element": {
+    "nom": "probleme",
+    "statut": "valide",
+    "valeur": "Porter le pilote sur une patte repliable de 1603 à 534 mm, conçue pour absorber l'atterrissage et restituer l'énergie, sans mécanisme dans le passage des pieds et sans dépasser la contrainte admise des lames, en laissant au pilote le contrôle par déplacement latéral de son poids."
+   },
+   "sel": "030c78154aa2cb37900e0d805e52afca50030e2943e97cf6e7772e038647cdad",
+   "chemin": [
+    [
+     "d",
+     "ce37f28eebf912cb6429ea78b85c218eb2237c0a3eaebfeec3a4f5ef2daf622f"
+    ],
+    [
+     "d",
+     "a61a67e3e8dfff4c31c32d13b4718895360749b7e000fe551ca0568dc245f7fd"
+    ],
+    [
+     "g",
+     "d0561ced817e64752b2b64e4c9742cfb34c86816d7234faaa712d6c27fc34ce0"
+    ],
+    [
+     "d",
+     "2725226896b64643bd0e11c1809347ecd58a1086fe4513510c1b272f0447b4fe"
+    ],
+    [
+     "d",
+     "16c6ebf55ca974dd35d422071820a2b50127cf83d17a70257b58c9c24dabe08d"
+    ],
+    [
+     "d",
+     "46d3195bccb157a834a96512b052f92ceb800a90e5cc02e1110898cdf7176541"
+    ],
+    [
+     "d",
+     "5ed8838502cd143a9eea56a25fc5d94c2f06cc2e4a2f49657aeab93d813f967f"
+    ],
+    [
+     "d",
+     "1bcd507f444f2ac13ebcd03ad45c8d29fd871f8bc198a02b463e7fba1614f190"
+    ],
+    [
+     "d",
+     "77d3140813ee3fceab11501fd11f7f6cae50c6b1893420af197f3be835ad3d7d"
+    ]
+   ]
+  },
+  {
+   "element": {
+    "nom": "limites",
+    "statut": "valide",
+    "valeur": [
+     "Aucun essai physique : résultats de calcul et de maquette numérique",
+     "Module de flexion et contrainte admise des lames non mesurés",
+     "Énergie rendue et durée de vie des lames non démontrées",
+     "Frottement compté nul dans le calcul des lames ; la conception suppose un total inférieur à 10 % environ, non mesuré",
+     "Fixation des nageoires à éprouver : marge calculée très faible",
+     "Contacts vérifiés sur des positions échantillonnées, pas sur toutes",
+     "Aile lâchée d'un coup : le pilote vient sur le mécanisme",
+     "Pilotage latéral et rapport poids/puissance : effets visés, non démontrés"
+    ]
+   },
+   "sel": "7386e8122aa53521fe2f237102596793b39e237c636c607d7b9ba2bb4dc5baec",
+   "chemin": [
+    [
+     "g",
+     "9899e0272fbfb41c3276b73230c439ae0ef5ba09724188ca76310fd2f6334a09"
+    ],
+    [
+     "d",
+     "09e9eac1d656ad4a2119ee259d0ca26c42c283c6ea93f4ee4a8704f2121a7f14"
+    ],
+    [
+     "d",
+     "d6b428a9b40a7843489ded12c53c9dc3c62d3a68b8b4daff63a4443e3e20e901"
+    ],
+    [
+     "g",
+     "95016046c2a858026600c0c8b99af344e160333b5f3516c75c7a4c7a8ccb2263"
+    ],
+    [
+     "d",
+     "16c6ebf55ca974dd35d422071820a2b50127cf83d17a70257b58c9c24dabe08d"
+    ],
+    [
+     "d",
+     "46d3195bccb157a834a96512b052f92ceb800a90e5cc02e1110898cdf7176541"
+    ],
+    [
+     "d",
+     "5ed8838502cd143a9eea56a25fc5d94c2f06cc2e4a2f49657aeab93d813f967f"
+    ],
+    [
+     "d",
+     "1bcd507f444f2ac13ebcd03ad45c8d29fd871f8bc198a02b463e7fba1614f190"
+    ],
+    [
+     "d",
+     "77d3140813ee3fceab11501fd11f7f6cae50c6b1893420af197f3be835ad3d7d"
+    ]
+   ]
+  },
+  {
+   "element": {
+    "nom": "precisions",
+    "statut": "valide",
+    "valeur": [
+     "Revendication 1 : les lames fléchissent sous un effort dirigé d'un axe à l'autre ; c'est cette flexion qui stocke l'énergie.",
+     "Revendication 2 : des câbles croisés entre cames existent déjà sur des arcs à poulies ; l'apport revendiqué est leur emploi dans une patte porteuse repliable.",
+     "Images et vidéos publiées : image de synthèse, mouvement imposé, non validé par essai."
+    ]
+   },
+   "sel": "fce5b50b7b3570367feefd99137ef0fbb33330ff5df7df9b4138c39cbdd9820b",
+   "chemin": [
+    [
+     "g",
+     "c11ec47dfba2c6d44bb08d23bcee0c8f94965512ddafba9e7e6b7566073dcaf0"
+    ],
+    [
+     "g",
+     "57bbd83ec1bcd36fdf38c2f803ca537176573b1abf44fd935336b75c48bba1f5"
+    ],
+    [
+     "d",
+     "3ee22e732271773fc1e28fc4639c2c1a34cc82aa7f59bdbd287da9cb8176860e"
+    ],
+    [
+     "g",
+     "ffecf06e4996a549040fabd7de3704c66038ac6d154b6d796e012b8c520ffac0"
+    ],
+    [
+     "g",
+     "12d79ac20f4e01ebb4592365e291e46b627cb2cec1ef1d450be4b4377e72e5e5"
+    ],
+    [
+     "d",
+     "46d3195bccb157a834a96512b052f92ceb800a90e5cc02e1110898cdf7176541"
+    ],
+    [
+     "d",
+     "5ed8838502cd143a9eea56a25fc5d94c2f06cc2e4a2f49657aeab93d813f967f"
+    ],
+    [
+     "d",
+     "1bcd507f444f2ac13ebcd03ad45c8d29fd871f8bc198a02b463e7fba1614f190"
+    ],
+    [
+     "d",
+     "77d3140813ee3fceab11501fd11f7f6cae50c6b1893420af197f3be835ad3d7d"
+    ]
+   ]
+  },
+  {
+   "element": {
+    "nom": "cle_publique",
+    "valeur": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU"
+   },
+   "sel": "c3e80105a59ae05afca568c864ba35104cbd4247fca574b2fadf754662180f99",
+   "chemin": [
+    [
+     "g",
+     "f8cbbe4c53f9c9c9c42bc69b1963c408d8ab23b002dcca0a7b57dd4871af1dae"
+    ],
+    [
+     "d",
+     "f17df47fd00534e68db1525785074d17528b10e7c3a139b527109139cd08c710"
+    ],
+    [
+     "d",
+     "d926e89826cec9ea8ca539eacd01b10802a981e608178a5d518d8a8efe7e1108"
+    ],
+    [
+     "d",
+     "2725226896b64643bd0e11c1809347ecd58a1086fe4513510c1b272f0447b4fe"
+    ],
+    [
+     "d",
+     "16c6ebf55ca974dd35d422071820a2b50127cf83d17a70257b58c9c24dabe08d"
+    ],
+    [
+     "d",
+     "46d3195bccb157a834a96512b052f92ceb800a90e5cc02e1110898cdf7176541"
+    ],
+    [
+     "d",
+     "5ed8838502cd143a9eea56a25fc5d94c2f06cc2e4a2f49657aeab93d813f967f"
+    ],
+    [
+     "d",
+     "1bcd507f444f2ac13ebcd03ad45c8d29fd871f8bc198a02b463e7fba1614f190"
+    ],
+    [
+     "d",
+     "77d3140813ee3fceab11501fd11f7f6cae50c6b1893420af197f3be835ad3d7d"
+    ]
+   ]
+  }
+ ],
+ "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgDHgYUrRmEOl+F7xusvl5C0L5aj\npQMOYJcXrYvL4x1RQAAAAQZXBoZW4tcmV2ZWxhdGlvbgAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAEDUoWqp1Jt8EfyW9pAO8gtVwB5QaQE4aQAUuKFhULMFyw/ekH\nj/xpPtIBbk3W1mqanyB1OktTredmAfMCBFt50I\n-----END SSH SIGNATURE-----\n"
+}

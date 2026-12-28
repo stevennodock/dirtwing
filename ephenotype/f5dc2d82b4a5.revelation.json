@@ -1,0 +1,99 @@
+{
+ "format": "ephen-revelation/1",
+ "racine": "f5dc2d82b4a551bfa9147bc1b0896f4c75eeefb3e73a9424e3605ec0518f105c",
+ "partielle": true,
+ "elements": [
+  {
+   "element": {
+    "nom": "revendication_phenotype",
+    "statut": "valide",
+    "valeur": "Véhicule monowheel tout terrain équilibré avec une aile et dont l'énergie de rebond est optimisée pour favoriser le pilotage positionnel latéral propre au surf ou au snowboard et optimiser le rapport poids/puissance."
+   },
+   "sel": "7cdac59ea862a3bed6ee299a1616bb30fc89f9d6abc1d86ca1374f383f80790f",
+   "chemin": [
+    [
+     "g",
+     "61047e9ba91e6bbab22c18b2a603595d09950883e3e19a2296bc54d77be12ccb"
+    ],
+    [
+     "d",
+     "f089eb9b0eeda32c5931709a60b0ace123d9d03d490db2f5a42b586053ca12f4"
+    ],
+    [
+     "d",
+     "69df3cba1ef76e4031bf8e2a39c86a0abf98836b6dcd61a15cca139e8dd098d4"
+    ],
+    [
+     "g",
+     "442dfde7102f09cd9f9cdc62063bebd2cb165074b9618a7ad581672bf4cb81a9"
+    ],
+    [
+     "g",
+     "4cac766051e8672520403377b06b7b21080888b59da9eb229013b06a16a58c72"
+    ],
+    [
+     "d",
+     "d8c7055885afbdbce240e692a684ff676391f3b8532c69323b6599b8d0cc092e"
+    ],
+    [
+     "d",
+     "95a0cce1398d1a16acc23e4f0e8fe6445b6407e2576eeaeefcba5e10c566018a"
+    ],
+    [
+     "d",
+     "791b79b63fe61713aa649bd76de3fa6809048d34c8fc6275f35793ff5f2c6ed5"
+    ],
+    [
+     "d",
+     "574ab9359d21bb549bb678c9e23a5025f5cc54597bed301b382890009f1a9b67"
+    ]
+   ]
+  },
+  {
+   "element": {
+    "nom": "cle_publique",
+    "valeur": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU"
+   },
+   "sel": "d51ecdb3905d22bc084ae4bf5ed3bd2d34e2a15451bf21c254e69a1c20fdc92e",
+   "chemin": [
+    [
+     "g",
+     "bf5ab043646203cb9186f7af512b271e7ac69a648f0e853c962c7390207990e6"
+    ],
+    [
+     "d",
+     "9e7dd4545f3b48c8bd1af53794b79eb3090ec8b389fbf9a850b8aa08397a1d63"
+    ],
+    [
+     "d",
+     "7e0afbd1de981d5f6f341684914044b2c3a4593a27326d0e387859d8cac7ea54"
+    ],
+    [
+     "d",
+     "3eba58966a1649eedbec1c4515449b69da246ba2ac3e9af21367e3c732270119"
+    ],
+    [
+     "d",
+     "7f25c5945a7ee3fd77b4a1022172f29a593512fa8976f699e9a9be3d87858448"
+    ],
+    [
+     "d",
+     "d8c7055885afbdbce240e692a684ff676391f3b8532c69323b6599b8d0cc092e"
+    ],
+    [
+     "d",
+     "95a0cce1398d1a16acc23e4f0e8fe6445b6407e2576eeaeefcba5e10c566018a"
+    ],
+    [
+     "d",
+     "791b79b63fe61713aa649bd76de3fa6809048d34c8fc6275f35793ff5f2c6ed5"
+    ],
+    [
+     "d",
+     "574ab9359d21bb549bb678c9e23a5025f5cc54597bed301b382890009f1a9b67"
+    ]
+   ]
+  }
+ ],
+ "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgDHgYUrRmEOl+F7xusvl5C0L5aj\npQMOYJcXrYvL4x1RQAAAAQZXBoZW4tcmV2ZWxhdGlvbgAAAAAAAAAGc2hhNTEyAAAAUwAA\nAAtzc2gtZWQyNTUxOQAAAEAOz05HYsvkaGlDeMSvt/J8n/Rskz6eMvORtpAD5cO3EcnyO8\n/uYlv3b3vPWhceCdX9ui401YjaCPjfLzTG06gF\n-----END SSH SIGNATURE-----\n"
+}
