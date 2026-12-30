@@ -1,9 +1,9 @@
-# DirtWing — project licence
+# Techno-Dirt (anciennement DirtWing) — project licence
 
 Copyright (c) 2026 Steven Nodock
 SPDX-License-Identifier: LicenseRef-Ephenotype-0.4
 
-DirtWing 0.12.0 is distributed under the **Ephenotype Licence 0.4**. This document presents it for this project.
+Techno-Dirt (anciennement DirtWing) 0.13.0 is distributed under the **Ephenotype Licence 0.4**. This document presents it for this project.
 In case of difference, the text of `LICENSE` (French) prevails. English translation: `LICENSE.en.md`.
 
 ## The work
@@ -19,12 +19,17 @@ An all-terrain monowheel vehicle balanced with a wing, whose rebound energy is o
 - A folding leg whose central segment is made of two spring blades working both as load-bearing structure and as energy store, loaded in pure compression between two joints.
 - Two crossed cables, each linking a cam carried by a neighbouring segment to the opposite joint, which impose the same angle on both joints without a connecting rod.
 - A telescopic guide aligned with the axes, which holds the blades in the plane of the cams without carrying the load.
+- A setting, by the rider's posture, of the tension of a spring shared by the saddle and the wheels: leaning the mast back makes rollers climb cradles, which pull the common cable; the effort goes through a peak, then drops, so that the rider can hold the machine armed. This tension sets the suppleness and the rebound, hence the control of the glide, while the wing unloads the machine and helps it hover.
 
 **Clarifications on these means.**
 
 - Claim 1: the blades bend under a force directed from one axis to the other; it is this bending that stores the energy.
 - Claim 2: crossed cables between cams already exist on compound bows; the contribution claimed is their use in a folding load-bearing leg.
 - Published images and videos: computer-generated image, imposed motion, not validated by testing.
+- Claim 4: a drop in effort after a peak already exists on compound bows; the contribution claimed is its use to let the rider set the tension while riding. Computation only, no test.
+- The optional electric assistance only serves to give speed.
+- The film, the scientific file and the build notebooks accompany the version; their fingerprints are in DOCUMENTS.sha256. The notebooks are provided "AS IS"; do not build in order to ride.
+- In these documents, photos and quotations by other authors keep their own licence. The music of the film is free (CC0 1.0). The horse logo, made by the author with MidJourney, is not covered by the Licence; the author reserves no right in it.
 
 **Declared limits.**
 
@@ -36,6 +41,9 @@ An all-terrain monowheel vehicle balanced with a wing, whose rebound energy is o
 - Contacts checked at sampled positions, not at all positions
 - Wing released suddenly: the rider comes onto the mechanism
 - Lateral steering and power-to-weight ratio: intended effects, not demonstrated
+- Friction of about 8% assumed in the rebound computation, not measured; at 25% the computed rebound disappears
+- Computed mass of about 70 kg, motor included and without the wing, against a 20 kg target: spring and motor to be recomputed
+- No prior-art search on claim 4
 
 ## What you may do
 
@@ -70,9 +78,9 @@ French law, courts of Paris (art. 14 and annex D). This choice does not prevent 
 
 ## Verify
 
-- Version: signed tag `ephen-v0.12.0`, key `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU`.
-- Full check: `ephenotype verifier . ephen-v0.12.0`
-- Redo the computation: `ephenotype demontrer . --tag ephen-v0.12.0 --installer`
+- Version: signed tag `ephen-v0.13.0`, key `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU`.
+- Full check: `ephenotype verifier . ephen-v0.13.0`
+- Redo the computation: `ephenotype demontrer . --tag ephen-v0.13.0 --installer`
 - Content committed to before publication, between 2026-12-28T09:22:57Z and 2026-12-28T09:22:59Z: `ephenotype/855ab88efc57.engagement.json` and `ephenotype/855ab88efc57.revelation.json`.
 - Content committed to before publication, between 2026-12-28T10:13:30Z and 2026-12-28T10:13:32Z: `ephenotype/f5dc2d82b4a5.engagement.json` and `ephenotype/f5dc2d82b4a5.revelation.json`.
 - Content committed to before publication, between 2026-12-28T11:45:09Z and 2026-12-28T11:45:11Z: `ephenotype/480e01c9e329.engagement.json` and `ephenotype/480e01c9e329.revelation.json`.
@@ -83,6 +91,7 @@ A date proves that a content existed, not that it is true, safe or invented by i
 
 - Historique réécrit pour protéger le pseudonyme de l'auteur (art. 5.4) ; tampons antérieurs non publiés
 - Des skills et outils de production existent et ne sont pas publiés (art. 5.4) ; la démonstration n'en dépend pas
+- Scripts du siège version 13 et de la motorisation non publiés (art. 5.4) ; ils sont décrits dans le dossier scientifique, et la démonstration n'en dépend pas
 
 ## Excluded files (third-party rights, under their own licence)
 
@@ -92,9 +101,9 @@ A date proves that a content existed, not that it is true, safe or invented by i
 
 ```yaml
 licence: LicenseRef-Ephenotype-0.4
-oeuvre: DirtWing
-version: 0.12.0
-tag: ephen-v0.12.0
+oeuvre: Techno-Dirt (anciennement DirtWing)
+version: 0.13.0
+tag: ephen-v0.13.0
 texte: LICENSE
 traduction_en: LICENSE.en.md
 trace: EPHENOTYPE.yml

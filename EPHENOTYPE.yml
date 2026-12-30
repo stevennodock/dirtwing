@@ -185,3 +185,376 @@ versions:
   retraits: []
   contestations: []
   attestations: []
+- version: 0.13.0
+  genotype:
+    enonce:
+      probleme: Porter le pilote sur une patte repliable de 1603 à 534 mm, conçue pour absorber l'atterrissage
+        et restituer l'énergie, sans mécanisme dans le passage des pieds et sans dépasser la contrainte
+        admise des lames, en laissant au pilote le contrôle par déplacement latéral de son poids.
+      entrees:
+      - 'Relevé d''une lame d''échasse PowerRiser : 18 photos cotées, 2026-12-22'
+      - 'Croquis du siège du 2026-12-25 : pilote de calcul de 1960 mm, rapport 1 à 3'
+      - 'Poids du pilote de calcul : 80 et 95 kg'
+      - 'Module de flexion du composite verre : 40 GPa, valeur typique non mesurée'
+      - Un brevet américain (US 8,973,695), lu sur Google Patents le 2026-12-30 pour la fiche du YX ONE
+        dans l'arbre des inventions
+      contraintes:
+      - 2 lames, contrainte limitée à 500 MPa
+      - Passage des pieds libre en partie basse
+      - Lames sollicitées dans le seul plan des cames
+      - Modèle entièrement reconstruit par rejeu des scripts
+      critere_de_resolution: 'Les 9 contrôles de st25 passent : travail des lames égal au travail du pilote,
+        effort croissant, came convexe et compacte, tenue en croisière, lames au-dessus de l''embase.'
+    historique:
+      forme: pseudonymise
+      sommet: e03deed6fcad538f347ad07389ba5af0cf63abe3
+    schema_operatoire:
+    - Relever la géométrie de la lame et calculer sa flexion entre deux axes (dw_blade.py)
+    - Remplacer le tibia par 2 lames articulées à la cheville et au genou
+    - Fixer une came sur le métatarse et une sur le fémur
+    - Croiser deux câbles, chacun allant d'une came à l'axe opposé, comme sur un arc à poulies
+    - Choisir le profil des cames, puis en déduire la loi d'effort et vérifier l'égalité des travaux
+    - Guider les lames par deux tiges télescopiques qui tiennent le plan sans porter la charge
+    - Vérifier le passage des pieds et rejouer les contrôles (st25_tibia_arc.py)
+    demonstration:
+      environnement: Python 3.13, numpy 2.2.3, scipy 1.17.0
+      donnees: []
+      commandes:
+      - '{python} cad/solidcraft/studies/st25_tibia_arc.py'
+      - '{python} cad/solidcraft/studies/st100_patte_complete.py'
+      attendu:
+      - 9 controles, 0 ecart(s)
+      - travail des lames = travail du pilote (J) 662.089
+      - les lames restent au-dessus de l'embase
+      - 'sommet 186 N.m ; tenue de 12 a 15 deg : 32 a 50 N.m'
+      tolerance: affichage à 3 décimales
+      installation:
+      - '{python} -m pip install --quiet numpy==2.2.3 scipy==1.17.0'
+  ephenotype:
+    origine:
+      agent: Steven Nodock
+      cle_publique: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU
+      production: mixte
+      systemes_automatises:
+      - 'Claude Opus 5.6 et Claude Fable 5.2 : études, scripts et contrôles de décembre 2026'
+      - 'Claude Opus 4.6, 4.7 et 5.5 : conception Fusion, étude cinématique et outillage, de février à
+        novembre 2026'
+      - 'Sessions Claude « Skippy », « Gaspard », « Auguste » et « Solon », décembre 2026 : dossier scientifique,
+        carnets, images de synthèse, film et musique, licence'
+      acte_de_presence: null
+    sources:
+    - titre: Lame d'échasse PowerRiser (objet mesuré)
+      provenance: Exemplaire de l'auteur
+      licence: 'sans objet : cotes relevées'
+    - titre: Principe de l'arc à poulies
+      provenance: Technique connue
+      licence: 'sans objet : principe'
+    - titre: Étude dirtShell (solveur de flexion et cames)
+      provenance: Autre travail de l'auteur, non publié
+      licence: de l'auteur
+    - titre: SolidCraft et ses skills
+      provenance: Dépôt SolidCraft, commit 45338b44fd ; non redistribués ici
+      licence: MIT OR Apache-2.0
+    raisonnement:
+      choix:
+      - 'Les lames portent et font ressort à la fois : le tibia n''est chargé qu''en compression entre
+        ses deux axes'
+      - 'Deux cames identiques et deux câbles croisés imposent le même angle au genou et à la cheville
+        : la bielle est supprimée'
+      - 'On part du profil de came et l''effort en découle : imposer la loi d''effort donnait une came
+        creuse'
+      - Cames centrées et chape commune, pour ne pas vriller les lames
+      voies_ecartees:
+      - 'Lames debout dans l''embase (st24) : gênaient le passage des pieds, câble à 12 kN'
+      - 'Talon simple à ressort linéaire : 1,18 fois le poids au plus'
+      - 'Piste de came à 9 mm de rayon au fond : trop serrée pour le câble'
+    contexte:
+      raison_d_etre: Un monoroue à suspension par ressorts et cames, couplé à une aile, pour carver sur
+        dune et voler en pente.
+      contexte: Conception personnelle commencée en février 2026 (Fusion 360), reprise en décembre 2026
+        sous SolidCraft par scripts rejouables, en binôme avec des sessions Claude.
+      limites:
+      - 'Aucun essai physique : résultats de calcul et de maquette numérique'
+      - Module de flexion et contrainte admise des lames non mesurés
+      - Énergie rendue et durée de vie des lames non démontrées
+      - Frottement compté nul dans le calcul des lames ; la conception suppose un total inférieur à 10
+        % environ, non mesuré
+      - 'Fixation des nageoires à éprouver : marge calculée très faible'
+      - Contacts vérifiés sur des positions échantillonnées, pas sur toutes
+      - 'Aile lâchée d''un coup : le pilote vient sur le mécanisme'
+      - 'Pilotage latéral et rapport poids/puissance : effets visés, non démontrés'
+      - Frottement d'environ 8 % supposé dans le calcul du rebond, non mesuré ; à 25 %, le rebond calculé
+        disparaît
+      - 'Masse calculée d''environ 70 kg, moteur compris et sans l''aile, pour un repère de 20 kg : ressort
+        et moteur à recalculer'
+      - Aucune recherche d'antériorité sur la revendication 4
+  revendication_phenotypique: Véhicule monowheel tout terrain équilibré avec une aile et dont l'énergie
+    de rebond est optimisée pour favoriser le pilotage positionnel latéral propre au surf ou au snowboard
+    et optimiser le rapport poids/puissance.
+  revendications:
+  - Une patte repliable dont le segment central est fait de deux lames de ressort travaillant à la fois
+    comme structure porteuse et comme réserve d'énergie, chargées en compression pure entre deux articulations.
+  - Deux câbles croisés, chacun reliant une came portée par un segment voisin à l'articulation opposée,
+    qui imposent le même angle aux deux articulations sans bielle.
+  - Un guidage télescopique aligné sur les axes, qui tient les lames dans le plan des cames sans porter
+    la charge.
+  - 'Un réglage, par la posture du pilote, de la tension d''un ressort commun à la selle et aux roues
+    : reculer le mât fait monter des galets sur des berceaux, qui tirent le câble commun ; l''effort passe
+    par un sommet, puis retombe, pour tenir la machine armée. Cette tension règle la souplesse et le rebond,
+    donc le contrôle de la glisse, pendant que l''aile décharge la machine et aide à planer.'
+  precisions:
+  - 'Revendication 1 : les lames fléchissent sous un effort dirigé d''un axe à l''autre ; c''est cette
+    flexion qui stocke l''énergie.'
+  - 'Revendication 2 : des câbles croisés entre cames existent déjà sur des arcs à poulies ; l''apport
+    revendiqué est leur emploi dans une patte porteuse repliable.'
+  - 'Images et vidéos publiées : image de synthèse, mouvement imposé, non validé par essai.'
+  - 'Revendication 4 : le relâchement d''effort après un sommet existe déjà sur les arcs à poulies ; l''apport
+    revendiqué est son emploi pour que le pilote règle la tension en roulant. Calcul seul, aucun essai.'
+  - L'assistance électrique, en option, ne sert qu'à donner de la vitesse.
+  - Le film, le dossier scientifique et les carnets de fabrication sont joints à la version ; leurs empreintes
+    sont dans DOCUMENTS.sha256. Les carnets sont fournis « AS IS », ne pas construire pour rouler.
+  - Dans ces documents, les photos et citations d'autres auteurs gardent leur propre licence. La musique
+    du film est libre (CC0 1.0). Le logo au cheval, créé par l'auteur avec MidJourney, n'est pas couvert
+    par la Licence ; l'auteur n'y réserve aucun droit.
+  juridiction: FR
+  traductions:
+    en:
+      objectif: A monowheel with spring-and-cam suspension, coupled to a wing, for carving on dunes and
+        slope flying.
+      probleme: To carry the rider on a leg folding from 1603 to 534 mm, designed to absorb landings and
+        return the energy, with no mechanism in the foot passage and without exceeding the allowable stress
+        of the blades, while leaving the rider in control through lateral shifting of their weight.
+      revendication_phenotype: An all-terrain monowheel vehicle balanced with a wing, whose rebound energy
+        is optimised to favour the lateral positional steering characteristic of surfing or snowboarding
+        and to optimise the power-to-weight ratio.
+      revendications:
+      - A folding leg whose central segment is made of two spring blades working both as load-bearing
+        structure and as energy store, loaded in pure compression between two joints.
+      - Two crossed cables, each linking a cam carried by a neighbouring segment to the opposite joint,
+        which impose the same angle on both joints without a connecting rod.
+      - A telescopic guide aligned with the axes, which holds the blades in the plane of the cams without
+        carrying the load.
+      - 'A setting, by the rider''s posture, of the tension of a spring shared by the saddle and the wheels:
+        leaning the mast back makes rollers climb cradles, which pull the common cable; the effort goes
+        through a peak, then drops, so that the rider can hold the machine armed. This tension sets the
+        suppleness and the rebound, hence the control of the glide, while the wing unloads the machine
+        and helps it hover.'
+      limites:
+      - 'No physical test: results from computation and digital mock-up'
+      - Bending modulus and allowable stress of the blades not measured
+      - Energy returned and service life of the blades not demonstrated
+      - Friction taken as zero in the blade computation; the design assumes a total below about 10%, not
+        measured
+      - 'Fin attachment to be tested: very small computed margin'
+      - Contacts checked at sampled positions, not at all positions
+      - 'Wing released suddenly: the rider comes onto the mechanism'
+      - 'Lateral steering and power-to-weight ratio: intended effects, not demonstrated'
+      - Friction of about 8% assumed in the rebound computation, not measured; at 25% the computed rebound
+        disappears
+      - 'Computed mass of about 70 kg, motor included and without the wing, against a 20 kg target: spring
+        and motor to be recomputed'
+      - No prior-art search on claim 4
+      precisions:
+      - 'Claim 1: the blades bend under a force directed from one axis to the other; it is this bending
+        that stores the energy.'
+      - 'Claim 2: crossed cables between cams already exist on compound bows; the contribution claimed
+        is their use in a folding load-bearing leg.'
+      - 'Published images and videos: computer-generated image, imposed motion, not validated by testing.'
+      - 'Claim 4: a drop in effort after a peak already exists on compound bows; the contribution claimed
+        is its use to let the rider set the tension while riding. Computation only, no test.'
+      - The optional electric assistance only serves to give speed.
+      - The film, the scientific file and the build notebooks accompany the version; their fingerprints
+        are in DOCUMENTS.sha256. The notebooks are provided "AS IS"; do not build in order to ride.
+      - In these documents, photos and quotations by other authors keep their own licence. The music of
+        the film is free (CC0 1.0). The horse logo, made by the author with MidJourney, is not covered
+        by the Licence; the author reserves no right in it.
+  nouveaute:
+    methode: lzma2-64Mio/chemin ; fragments de 8 mots, 1024 plus petites empreintes sha256/64
+    etat_de_reference:
+      oeuvres_inscrites: 0
+      tete_du_registre: null
+    conclusion: 'Premiere oeuvre du registre : aucune anteriorite a comparer, la nouveaute relative est
+      acquise par defaut.'
+    proches: []
+    taille_du_chemin: 608299
+    chemin:
+    - commit: 112d354a4960
+      commits: 1
+      date: '2026-02-17'
+      sujet: 'Initial commit: DirtWing v0.2.0 project structure'
+      ajoute: 146339
+      gain: 37745
+      part: 0.062
+      tampon: via f82203be6418
+    - commit: 77d267c2db45
+      commits: 1
+      date: '2026-02-18'
+      sujet: Redesign châssis ouvert v0.3.0 — pod monolithique → architecture ouverte
+      ajoute: 54448
+      gain: 13427
+      part: 0.022
+      tampon: via f82203be6418
+    - commit: 9f61f44ee326
+      commits: 1
+      date: '2026-12-22'
+      sujet: 'CAO SolidCraft : roue de motocross, structure du bras oscillant, études lames et cames'
+      ajoute: 195393
+      gain: 48747
+      part: 0.08
+      tampon: via f82203be6418
+    - commit: 46364781a0de
+      commits: 1
+      date: '2026-12-27'
+      sujet: 'Siège DirtWing : études de la patte, du pied de mât, de la selle et de la tension (versions
+        7 à 9)'
+      ajoute: 721722
+      gain: 174887
+      part: 0.288
+      tampon: via f82203be6418
+    - commit: b9576a0846e8
+      commits: 1
+      date: '2026-12-27'
+      sujet: 'CAO SolidCraft : module de roulage du modèle léger (châssis en échelle, gréement, tampon
+        de nez)'
+      ajoute: 1185535
+      gain: 263007
+      part: 0.432
+      tampon: via f82203be6418
+    - commit: 0966f9cd0869
+      commits: 1
+      date: '2026-12-27'
+      sujet: 'Version majeure « siège 9 » : instantané des modèles SolidCraft'
+      ajoute: 464
+      gain: 127
+      part: 0.0
+      tampon: via f82203be6418
+    - commit: ecdc5ab3601d
+      commits: 1
+      date: '2026-12-27'
+      sujet: 'Siège DirtWing version 10 : cames ovales à deux gorges et liaison avec le câble commun'
+      ajoute: 49662
+      gain: 7061
+      part: 0.012
+      tampon: via f82203be6418
+    - commit: 3bf807bd3025
+      commits: 1
+      date: '2026-12-27'
+      sujet: 'Cale-pieds avant : plateau galbé, sangle à velcro, palonnier en joncs de verre et platines
+        évidées'
+      ajoute: 34907
+      gain: 8438
+      part: 0.014
+      tampon: via f82203be6418
+    - commit: 2733f477098a
+      commits: 1
+      date: '2026-12-27'
+      sujet: Nageoire légère de 429 g, règles de nomenclature et première BOM du siège
+      ajoute: 50915
+      gain: 12740
+      part: 0.021
+      tampon: via f82203be6418
+    - commit: 0040583f6a63
+      commits: 1
+      date: '2026-12-27'
+      sujet: 'Version majeure « siège 11 » : cale-pieds avant à joncs de verre noirs'
+      ajoute: 9557
+      gain: 2010
+      part: 0.003
+      tampon: via f82203be6418
+    - commit: 4f8de0defa91
+      commits: 1
+      date: '2026-12-28'
+      sujet: 'Siège version 12 : nageoires légères posées sur le siège'
+      ajoute: 8112
+      gain: 1103
+      part: 0.002
+      tampon: via f82203be6418
+    - commit: 025d6ac96e41
+      commits: 1
+      date: '2026-12-28'
+      sujet: Update licence mentions for the Ephenotype Licence
+      ajoute: 262
+      gain: 118
+      part: 0.0
+      tampon: via f82203be6418
+    - commit: 0d8e6f469b23
+      commits: 1
+      date: '2026-12-28'
+      sujet: Update README and CLAUDE.md to match the current design
+      ajoute: 6098
+      gain: 1621
+      part: 0.003
+      tampon: via f82203be6418
+    - commit: f82203be6418
+      commits: 1
+      date: '2026-12-28'
+      sujet: 'Licence Éphénotype : 0.12.0 scellée'
+      ajoute: 108137
+      gain: 35519
+      part: 0.058
+      tampon: propre
+    - commit: 56db24f516f1
+      commits: 1
+      date: '2026-12-30'
+      sujet: 'README: rename the project to Techno-Dirt'
+      ajoute: 111
+      gain: 55
+      part: 0.0
+      tampon: null
+    - commit: e03deed6fcad
+      commits: 1
+      date: '2026-12-30'
+      sujet: Add films and documents, and the full-leg pilot effort study
+      ajoute: 6117
+      gain: 1694
+      part: 0.003
+      tampon: null
+    sauts_a_expliquer:
+    - 46364781a0de
+    - b9576a0846e8
+    etapes_sans_tampon:
+    - 56db24f516f1
+    - e03deed6fcad
+  explication_des_sauts: 'Travail mené du 21 au 27 décembre en sessions suivies avec des IA, puis commité
+    en deux fois ; les journaux de session en gardent les étapes. Version 0.13.0 : documents, film et
+    étude st100 préparés le 30 décembre 2026 dans des dossiers de travail privés, puis ajoutés ici en
+    une fois.'
+  engagements:
+  - racine: 855ab88efc57de1c6e89f7bb65478138abf6a75112780e3dd31a531bd43da34d
+    fenetre:
+    - '2026-12-28T09:22:57Z'
+    - '2026-12-28T09:22:59Z'
+    sommet: null
+    partielle: true
+    engagement: ephenotype/855ab88efc57.engagement.json
+    revelation: ephenotype/855ab88efc57.revelation.json
+  - racine: f5dc2d82b4a551bfa9147bc1b0896f4c75eeefb3e73a9424e3605ec0518f105c
+    fenetre:
+    - '2026-12-28T10:13:30Z'
+    - '2026-12-28T10:13:32Z'
+    sommet: null
+    partielle: true
+    engagement: ephenotype/f5dc2d82b4a5.engagement.json
+    revelation: ephenotype/f5dc2d82b4a5.revelation.json
+  - racine: 480e01c9e32981ef189df2081333e1dbddf76e43600915272898744b8f6527ad
+    fenetre:
+    - '2026-12-28T11:45:09Z'
+    - '2026-12-28T11:45:11Z'
+    sommet: null
+    partielle: true
+    engagement: ephenotype/480e01c9e329.engagement.json
+    revelation: ephenotype/480e01c9e329.revelation.json
+  perimetre_exclu: []
+  tag_date:
+    tag: ephen-v0.13.0
+    tampons: refs/notes/horodatage
+  licence_equivalente: null
+  reserves:
+  - Historique réécrit pour protéger le pseudonyme de l'auteur (art. 5.4) ; tampons antérieurs non publiés
+  - Des skills et outils de production existent et ne sont pas publiés (art. 5.4) ; la démonstration n'en
+    dépend pas
+  - Scripts du siège version 13 et de la motorisation non publiés (art. 5.4) ; ils sont décrits dans le
+    dossier scientifique, et la démonstration n'en dépend pas
+  retraits: []
+  contestations: []
+  attestations: []

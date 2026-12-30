@@ -1,9 +1,9 @@
-# DirtWing — licence du projet
+# Techno-Dirt (anciennement DirtWing) — licence du projet
 
 Copyright (c) 2026 Steven Nodock
 SPDX-License-Identifier: LicenseRef-Ephenotype-0.4
 
-DirtWing 0.12.0 est distribué sous la **Licence Éphénotype 0.4**. Ce document la présente pour ce projet.
+Techno-Dirt (anciennement DirtWing) 0.13.0 est distribué sous la **Licence Éphénotype 0.4**. Ce document la présente pour ce projet.
 En cas de différence, le texte du fichier `LICENSE` l'emporte. English translation of the licence: `LICENSE.en.md`.
 
 ## L'œuvre
@@ -19,12 +19,17 @@ Véhicule monowheel tout terrain équilibré avec une aile et dont l'énergie de
 - Une patte repliable dont le segment central est fait de deux lames de ressort travaillant à la fois comme structure porteuse et comme réserve d'énergie, chargées en compression pure entre deux articulations.
 - Deux câbles croisés, chacun reliant une came portée par un segment voisin à l'articulation opposée, qui imposent le même angle aux deux articulations sans bielle.
 - Un guidage télescopique aligné sur les axes, qui tient les lames dans le plan des cames sans porter la charge.
+- Un réglage, par la posture du pilote, de la tension d'un ressort commun à la selle et aux roues : reculer le mât fait monter des galets sur des berceaux, qui tirent le câble commun ; l'effort passe par un sommet, puis retombe, pour tenir la machine armée. Cette tension règle la souplesse et le rebond, donc le contrôle de la glisse, pendant que l'aile décharge la machine et aide à planer.
 
 **Précisions sur ces moyens.**
 
 - Revendication 1 : les lames fléchissent sous un effort dirigé d'un axe à l'autre ; c'est cette flexion qui stocke l'énergie.
 - Revendication 2 : des câbles croisés entre cames existent déjà sur des arcs à poulies ; l'apport revendiqué est leur emploi dans une patte porteuse repliable.
 - Images et vidéos publiées : image de synthèse, mouvement imposé, non validé par essai.
+- Revendication 4 : le relâchement d'effort après un sommet existe déjà sur les arcs à poulies ; l'apport revendiqué est son emploi pour que le pilote règle la tension en roulant. Calcul seul, aucun essai.
+- L'assistance électrique, en option, ne sert qu'à donner de la vitesse.
+- Le film, le dossier scientifique et les carnets de fabrication sont joints à la version ; leurs empreintes sont dans DOCUMENTS.sha256. Les carnets sont fournis « AS IS », ne pas construire pour rouler.
+- Dans ces documents, les photos et citations d'autres auteurs gardent leur propre licence. La musique du film est libre (CC0 1.0). Le logo au cheval, créé par l'auteur avec MidJourney, n'est pas couvert par la Licence ; l'auteur n'y réserve aucun droit.
 
 **Limites déclarées.**
 
@@ -36,6 +41,9 @@ Véhicule monowheel tout terrain équilibré avec une aile et dont l'énergie de
 - Contacts vérifiés sur des positions échantillonnées, pas sur toutes
 - Aile lâchée d'un coup : le pilote vient sur le mécanisme
 - Pilotage latéral et rapport poids/puissance : effets visés, non démontrés
+- Frottement d'environ 8 % supposé dans le calcul du rebond, non mesuré ; à 25 %, le rebond calculé disparaît
+- Masse calculée d'environ 70 kg, moteur compris et sans l'aile, pour un repère de 20 kg : ressort et moteur à recalculer
+- Aucune recherche d'antériorité sur la revendication 4
 
 ## Ce que vous pouvez faire
 
@@ -70,9 +78,9 @@ Droit français, tribunaux de Paris (art. 14 et annexe D). Ce choix n'empêche p
 
 ## Vérifier
 
-- Version : tag signé `ephen-v0.12.0`, clé `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU`.
-- Contrôle complet : `ephenotype verifier . ephen-v0.12.0`
-- Rejouer le calcul : `ephenotype demontrer . --tag ephen-v0.12.0 --installer`
+- Version : tag signé `ephen-v0.13.0`, clé `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAx4GFK0ZhDpfhe8brL5eQtC+Wo6UDDmCXF62Ly+MdUU`.
+- Contrôle complet : `ephenotype verifier . ephen-v0.13.0`
+- Rejouer le calcul : `ephenotype demontrer . --tag ephen-v0.13.0 --installer`
 - Contenu engagé avant publication, entre 2026-12-28T09:22:57Z et 2026-12-28T09:22:59Z : `ephenotype/855ab88efc57.engagement.json` et `ephenotype/855ab88efc57.revelation.json`.
 - Contenu engagé avant publication, entre 2026-12-28T10:13:30Z et 2026-12-28T10:13:32Z : `ephenotype/f5dc2d82b4a5.engagement.json` et `ephenotype/f5dc2d82b4a5.revelation.json`.
 - Contenu engagé avant publication, entre 2026-12-28T11:45:09Z et 2026-12-28T11:45:11Z : `ephenotype/480e01c9e329.engagement.json` et `ephenotype/480e01c9e329.revelation.json`.
@@ -83,6 +91,7 @@ Une date prouve qu'un contenu existait, pas qu'il est vrai, sûr ou inventé par
 
 - Historique réécrit pour protéger le pseudonyme de l'auteur (art. 5.4) ; tampons antérieurs non publiés
 - Des skills et outils de production existent et ne sont pas publiés (art. 5.4) ; la démonstration n'en dépend pas
+- Scripts du siège version 13 et de la motorisation non publiés (art. 5.4) ; ils sont décrits dans le dossier scientifique, et la démonstration n'en dépend pas
 
 ## Fichiers exclus (droits de tiers, sous leur propre licence)
 
@@ -92,9 +101,9 @@ Une date prouve qu'un contenu existait, pas qu'il est vrai, sûr ou inventé par
 
 ```yaml
 licence: LicenseRef-Ephenotype-0.4
-oeuvre: DirtWing
-version: 0.12.0
-tag: ephen-v0.12.0
+oeuvre: Techno-Dirt (anciennement DirtWing)
+version: 0.13.0
+tag: ephen-v0.13.0
 texte: LICENSE
 traduction_en: LICENSE.en.md
 trace: EPHENOTYPE.yml
