@@ -1,4 +1,6 @@
-# DirtWing
+# Techno-Dirt
+
+*Anciennement DirtWing. Le dépôt, les fichiers et la trace de licence gardent ce premier nom.*
 
 **Véhicule monowheel tout terrain équilibré avec une aile, dont le pilote est porté par une patte repliable à lames de ressort.**
 
