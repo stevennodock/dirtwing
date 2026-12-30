@@ -6,6 +6,26 @@
 
 > **Projet en conception.** Tout ce qui suit est calculé ou dessiné. Aucun prototype n'a été construit ni essayé.
 
+## Films et documents
+
+- [Le film](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_film.mp4) (2 min 54, 30 Mo), ou [en qualité supérieure](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_film_fullhd.mp4) (168 Mo). *Image de synthèse, mouvement imposé, non validé par essai.*
+- Le film court (25 s) : [horizontal](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_film_court.mp4) (26 Mo) ou [vertical, pour téléphone](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_film_court_vertical.mp4) (25 Mo). *Image de synthèse, mouvement imposé, non validé par essai.*
+- [Dossier scientifique](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_dossier_scientifique.pdf) (PDF, 65 pages) : d'où vient l'idée, les calculs, les études et leurs limites. *Fourni en l'état, « AS IS ».*
+- [Carnet de fabrication du Techno-Dirt](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_carnet_fabrication.pdf) (PDF, 52 pages). ***AS IS, jamais construit ni essayé, ne pas construire pour rouler.***
+- [Carnet de fabrication de l'Urban Techno-Dirt](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/urban-techno-dirt_carnet_fabrication.pdf) (PDF, 54 pages), la version de ville, avec l'aile en option. ***AS IS, jamais construit ni essayé, ne pas construire pour rouler.***
+- [L'arbre des inventions de la glisse](https://stevennodock.github.io/arbre-des-inventions/) : la page web qui situe le Techno-Dirt parmi les inventions qui l'ont précédé.
+
+Ces fichiers sont trop lourds pour le dépôt : ils accompagnent la version `ephen-v0.13.0`. Leurs empreintes SHA-256 sont dans
+[`DOCUMENTS.sha256`](DOCUMENTS.sha256), pour vérifier qu'un fichier téléchargé est bien celui de cette version.
+
+Crédits des films : musique et sons originaux, synthétisés par programme ; corps du pilote tiré des *Human Base Meshes* de Blender
+(CC0) ; police Orbitron (OFL) ; photos de l'arbre des inventions, chacune sous la licence de son auteur, listées dans ses
+[crédits](https://github.com/stevennodock/arbre-des-inventions/blob/main/CREDITS.md).
+
+Les films sont sous Licence Éphénotype 0.4, sauf la musique, le logo et les photos de l'arbre des inventions. Musique : libre,
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr). Logo au cheval : créé par l'auteur avec MidJourney ; l'auteur
+n'y réserve aucun droit. Chaque photo, même recadrée ou floutée, reste sous la licence de son auteur.
+
 ## Le principe
 
 Une planche roule sur une seule roue. Le pilote est assis sur une patte repliable, tient une aile, et dirige l'engin en déplaçant
@@ -31,6 +51,7 @@ repliable.
 | Roue de motocross, pneu 110/90-19 | Dessinée ; cotes à mesurer | `cad/solidcraft/dw01_parameters.py`, `dw02_wheel.py` |
 | Bras oscillant de 600 mm en treillis carbone | Dessiné | `cad/solidcraft/dw_arm.py` |
 | Liaison entre la patte, la roue et les ailes basses | Dessinée | `docs/INTERFACE_PIED_DE_MAT.md` |
+| Siège, version 13, et moteur électrique qui entraîne la grande roue (option) | Dessinés ; scripts pas encore publiés ici | Dossier scientifique |
 | Aile tenue par le pilote | Ébauche, 4 m² supposés | `studies/st27_kitewing.py` |
 | Simulation par réseaux de graphes et agent coordinateur | Projet de février 2026, presque tout reste à écrire | `src/`, `docs/GNN_WORKFLOW.md` |
 
@@ -43,6 +64,14 @@ python cad/solidcraft/studies/st25_tibia_arc.py
 
 Résultat attendu : `9 controles, 0 ecart(s)`, et 662,089 J pour le travail des lames comme pour celui du pilote.
 
+L'effort que le pilote doit fournir avec la patte complète se rejoue aussi, en une minute environ :
+
+```bash
+python cad/solidcraft/studies/st100_patte_complete.py
+```
+
+Résultat attendu : 186 N.m au sommet, puis 32 à 50 N.m pour garder le mât en arrière.
+
 Les autres scripts de `cad/solidcraft/` demandent SolidCraft. Les modèles 3D ne sont pas fournis.
 
 ## Ce qui n'est pas démontré
@@ -50,6 +79,7 @@ Les autres scripts de `cad/solidcraft/` demandent SolidCraft. Les modèles 3D ne
 - Le module de flexion et la contrainte admise des lames ne sont pas mesurés.
 - L'énergie réellement rendue et la durée de vie des lames ne sont pas démontrées.
 - Le calcul des lames compte un frottement nul. La conception suppose moins de 10 % environ au total, non mesuré.
+- La masse calculée est de 70,4 kg, moteur compris et sans l'aile, pour un objectif de départ de 20 kg.
 - La fixation des nageoires a une marge calculée très faible.
 - Le pilotage latéral et le rapport poids/puissance sont des effets visés.
 
@@ -67,5 +97,6 @@ scripts ont été écrits avec Claude (Anthropic).
 
 ## Licence
 
-Licence Éphénotype 0.4 (`LicenseRef-Ephenotype-0.4`), à compter de la première version scellée, `ephen-v0.12.0`. Voir
+Licence Éphénotype 0.4 (`LicenseRef-Ephenotype-0.4`), à compter de la première version scellée, `ephen-v0.12.0`, et pour
+chaque version scellée depuis ; la plus récente est `ephen-v0.13.0`. Voir
 `NOTICE-EPHENOTYPE.md` (français) ou `NOTICE-EPHENOTYPE.en.md` (anglais).
