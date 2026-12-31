@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/logo-techno-dirt.png" width="360" alt="Logo Techno-Dirt : un pilote couché sous son aile, une roue au pied, entouré du nom en rouge"></p>
+
 # Techno-Dirt
 
 *Anciennement DirtWing. Le dépôt, les fichiers et la trace de licence gardent ce premier nom.*
