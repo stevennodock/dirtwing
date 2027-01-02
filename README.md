@@ -8,6 +8,31 @@
 
 > **Projet en conception.** Tout ce qui suit est calculé ou dessiné. Aucun prototype n'a été construit ni essayé.
 
+## ⚠ Techno-Dirt et Urban Techno-Dirt 0.13.0 : des pièces dessinées sont trop faibles
+
+*Ajouté le 2 janvier 2027, après la publication de la version.*
+
+**Ne construisez pas cet engin.** De nouveaux calculs, faits après la publication, montrent que plusieurs pièces qui portent le pilote peuvent se tordre ou casser.
+
+La marge est la résistance de la pièce divisée par l'effort calculé. **Sous 1, la pièce ne tient pas. Nous voulons au moins 2.**
+
+| Pièce | Repère | Marge calculée, 12 kN dans le câble |
+|---|---|---|
+| Platine du pied de mât | DW-100-M03 | **0,6 à 0,8**, pilote appuyé d'un côté |
+| Première entretoise de fémur | DW-600-M01 | **0,7** en tube, **1,0** pleine |
+| Bras aminci du fémur | DW-600-M10 | **0,7** |
+| Tourillon de galet | DW-500-S03 | **1,2**, pilote appuyé d'un côté |
+| Axe de cheville plein, diamètre 25 | DW-600-S06 | **1,9** |
+
+- **Le bras de la roue pourrait céder après un saut** (treillis en tubes de carbone, DW-200-C01). Pour une chute de 1 m, avec une aile qui porte 40 % du poids du pilote, la marge calculée est **entre 0,6 et 1,4** sur le Techno-Dirt et **entre 0,5 et 1,3** sur l'Urban. L'écart vient des connecteurs imprimés, jamais calculés. Pour de petites chutes, le calcul ne permet pas de conclure. Ce calcul suppose aussi une butée de roue qui n'existe pas dans nos plans. Sans l'aide de l'aile, l'effort serait plus grand. La tenue de côté de ce bras n'a pas été vérifiée, et une première estimation est mauvaise. **Ne sautez pas.**
+- **Le chiffre de 12 kN écrit dans les carnets** (page 26, ou page 22 pour l'Urban) ne vaut pas pour toutes les pièces du câble.
+- **Aucune pièce n'arrête la roue en fin de course.** Après un saut de 1 m, même avec l'aide de l'aile, l'effort dans le câble pourrait dépasser 12 kN. Ce calcul est en cours de vérification.
+- **La fixation des nageoires** avait déjà une marge très faible. Cela ne change pas.
+
+**Ce que ces calculs ne disent pas.** Rien n'a été essayé. L'usure n'est pas comptée. Cette liste n'est pas complète : une pièce absente du tableau n'est pas forcément solide.
+
+La version 0.13.0 reste en ligne sans changement, pour garder la trace du travail. Les corrections viendront dans une nouvelle version. Une erreur dans ces calculs ? Dites-le-nous, elle sera publiée aussi.
+
 ## Films et documents
 
 - [Le film](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_film.mp4) (2 min 54, 30 Mo), ou [en qualité supérieure](https://github.com/stevennodock/dirtwing/releases/download/ephen-v0.13.0/techno-dirt_film_fullhd.mp4) (168 Mo). *Image de synthèse, mouvement imposé, non validé par essai.*
