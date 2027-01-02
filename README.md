@@ -12,6 +12,10 @@
 
 *Ajouté le 2 janvier 2027, après la publication de la version.*
 
+> **Rien ne retient les lames dans leurs chapes : la fixation n'est pas dessinée. Ne mettez jamais les lames sous tension avec ces plans.**
+>
+> **Nothing holds the leaf springs in their brackets: the fastening is not drawn. Never put the leaf springs under tension with these plans.**
+
 **Ne construisez pas cet engin.** De nouveaux calculs, faits après la publication, montrent que plusieurs pièces qui portent le pilote peuvent se tordre ou casser.
 
 La marge est la résistance de la pièce divisée par l'effort calculé. **Sous 1, la pièce ne tient pas. Nous voulons au moins 2.**
